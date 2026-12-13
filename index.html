@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10121b">
-  <meta name="description" content="GdzRX — умный помощник для школьных заданий по фотографии и тексту.">
-  <title>GdzRX — умный помощник</title>
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="GdzRX — умный помощник для школьных заданий. Загрузи фото или напиши условие и получи понятное пошаговое объяснение.">
+  <title>GdzRX — учись с пониманием</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=upper-redesign-3">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261213-redesign">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GdzRX — умный помощник для учёбы">
   <meta property="og:description" content="Решай школьные задания по фото и получай понятные пошаговые объяснения с помощью ИИ.">
@@ -26,89 +26,136 @@
 </head>
 <body class="assistant-page">
   <header class="topbar">
-    <a class="brand" href="#" aria-label="GdzRX — главная"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a>
-    <nav class="topnav" aria-label="Навигация"><a href="#assistant">Помощник</a><a href="#videos">Видеообзоры</a></nav>
-    <a class="top-cta" href="#assistant-workspace">Решить задание <span>↗</span></a>
+    <a class="brand" href="#" aria-label="GdzRX — главная">
+      <span class="brand-mark"><span>G</span><i>✳</i></span>
+      <span class="brand-word">Gdz<span>RX</span></span>
+    </a>
+    <nav class="topnav" aria-label="Главная навигация">
+      <a href="#assistant">Помощник</a>
+      <a href="#how-it-works">Как это работает</a>
+      <a href="#videos">Видеоразборы</a>
+    </nav>
+    <a class="top-cta" href="#assistant">Попробовать <span>↗</span></a>
   </header>
+
   <main>
-    <section class="top-hero" id="assistant">
-      <div class="top-hero-glow top-glow-left"></div><div class="top-hero-glow top-glow-right"></div>
-      <div class="top-hero-inner">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="live-dot"></span> ТВОЙ УЧЕБНЫЙ AI-ПОМОЩНИК</div>
-          <h1>Сложное задание?<br><span>Разберём вместе.</span></h1>
-          <p>Сфотографируй задачу или напиши условие — GdzRX поможет разобраться и объяснит решение простыми шагами.</p>
-          <div class="hero-cta-row">
-            <a class="hero-primary" href="#assistant-workspace">Начать разбор <span>↗</span></a>
-            <a class="hero-secondary" href="#videos">Видеообзоры <span>↓</span></a>
-          </div>
-          <div class="hero-feature-row">
-            <span><i>01</i> Решение по фото</span><span><i>02</i> Пошаговый разбор</span><span><i>03</i> Простые объяснения</span>
-          </div>
+    <section class="hero-shell" id="assistant">
+      <div class="hero-backdrop hero-backdrop-a"></div>
+      <div class="hero-backdrop hero-backdrop-b"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ТВОЙ ЛИЧНЫЙ ПОМОЩНИК В УЧЁБЕ</div>
+        <h1>Не просто ответы.<br><span>Понимание.</span></h1>
+        <p class="hero-lead">Загрузи фотографию задания или напиши его текстом. GdzRX поможет разобраться и покажет решение понятными шагами.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#assistant-workspace">Решить задание <span>↗</span></a>
+          <a class="secondary-link" href="#how-it-works">Как это работает <span>↓</span></a>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-halo"></div><div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
-          <div class="floating-note note-top"><span class="note-icon">✦</span><span><b>Понятно с первого шага</b><small>Без лишней путаницы</small></span></div>
-          <div class="solution-card">
-            <div class="solution-card-head"><span class="solution-label">ПРИМЕР РЕШЕНИЯ</span><span class="solution-mark">G<span>RX</span></span></div>
-            <div class="solution-subject">МАТЕМАТИКА <span>·</span> 7 КЛАСС</div>
-            <div class="solution-equation">2x + 6 <em>=</em> 14</div>
-            <div class="solution-divider"></div>
-            <div class="solution-step"><span>1</span><div><b>Перенесём 6</b><small>14 − 6 = 8</small></div><i>✓</i></div>
-            <div class="solution-step"><span>2</span><div><b>Разделим на 2</b><small>8 ÷ 2 = 4</small></div><i>✓</i></div>
-            <div class="solution-result"><span>ОТВЕТ</span><strong>x = 4</strong><small>Готово! Ты разобрался.</small></div>
-          </div>
-          <div class="floating-note note-bottom"><span class="note-icon note-camera">▣</span><span><b>Можно даже по фото</b><small>Загрузи снимок задания</small></span></div>
-          <div class="visual-spark spark-one">✳</div><div class="visual-spark spark-two">✦</div>
+        <div class="hero-proof">
+          <div class="proof-icon">✦</div>
+          <div><b>Разбирайся сам, но не один</b><span>Объяснения простым языком — шаг за шагом</span></div>
         </div>
       </div>
-      <div class="hero-bottom-line"><span>GdzRX — учись понимать, а не просто списывать</span><i></i><span>ТВОЙ ПОМОЩНИК В УЧЁБЕ</span></div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-paper paper-back"><span>ALGEBRA</span><b>2x + 5 = 13</b><i>2x = 8</i></div>
+        <div class="art-paper paper-front">
+          <div class="paper-top"><span class="paper-chip">ПРИМЕР</span><span class="paper-spark">✳</span></div>
+          <div class="paper-equation">2x <em>+</em> 5 <em>=</em> 13</div>
+          <div class="paper-line"></div>
+          <div class="paper-step"><span>01</span><b>13 − 5 = 8</b><i>✓</i></div>
+          <div class="paper-step"><span>02</span><b>8 ÷ 2 = 4</b><i>✓</i></div>
+          <div class="paper-answer"><small>ОТВЕТ</small><strong>x = 4</strong><span>Отлично получилось!</span></div>
+        </div>
+        <div class="art-sticker sticker-camera"><span>▣</span><small>Фото</small></div>
+        <div class="art-sticker sticker-check"><span>✓</span><small>Понятно</small></div>
+        <div class="art-caption">Сложное становится ясным <span>✦</span></div>
+      </div>
+      <div class="hero-bottom">
+        <span>GdzRX — учись с пониманием</span><span class="bottom-rule"></span><span>01 / ТВОЙ УЧЕБНЫЙ ПРОСТРАНСТВО</span>
+      </div>
     </section>
 
     <section class="workspace-section" id="assistant-workspace">
-      <div class="workspace-inner">
-        <div class="workspace-heading">
-          <div><div class="eyebrow workspace-eyebrow">ТВОЁ ПРОСТРАНСТВО ДЛЯ ЗАДАНИЙ</div><h2>Что будем <span>решать?</span></h2><p>Загрузи фотографию или напиши задание вручную.</p></div>
-          <div class="workspace-status"><span class="status-pulse"></span> Помощник готов</div>
+      <div class="section-kicker"><span>01</span> УМНЫЙ ПОМОЩНИК</div>
+      <div class="workspace-heading">
+        <div><h2>С чего начнём?</h2><p>Выбери удобный способ — остальное сделаем вместе.</p></div>
+        <div class="workspace-label"><span class="online-pulse"></span> Помощник готов</div>
+      </div>
+
+      <section class="assistant-card" aria-label="Форма задания">
+        <div class="card-topline">
+          <div class="ai-avatar"><span>G</span><i>✦</i></div>
+          <div class="assistant-identity"><b>GdzRX Assistant</b><small><span class="status-dot"></span> На связи и готов разбираться</small></div>
+          <div class="card-top-badge">AI <span>✳</span></div>
         </div>
-        <section class="assistant-card" aria-label="Форма задания">
-          <div class="card-topline"><div class="ai-avatar">✳</div><div><b>GdzRX Assistant</b><small><span class="status-dot"></span> Готов помочь с заданием</small></div><span class="card-spark">AI ✦</span></div>
-          <label class="upload-zone" id="uploadZone" for="photoInput">
-            <span class="upload-illustration"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="28" rx="7"></rect><circle cx="24" cy="24" r="7"></circle><path d="M16 10l2-4h12l2 4"></path><path d="M35 16h.01"></path></svg></span>
-            <b>Перетащи фото сюда</b><span class="upload-sub">или выбери изображение на устройстве</span><span class="upload-button">＋ Загрузить фото</span><small>JPG, PNG или WEBP · до 10 МБ</small>
-            <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-          </label>
-          <div class="photo-preview hidden" id="photoPreview"><img id="photoImage" alt="Предпросмотр задания"><div class="photo-meta"><b id="photoName">Фото задания</b><small>Изображение готово к отправке</small><button class="remove-photo" id="removePhoto" type="button">Удалить фото ×</button></div></div>
-          <div class="or-divider"><span>ИЛИ НАПИШИ ЗАДАНИЕ</span></div>
-          <label class="prompt-label" for="taskText">Текст задания</label>
-          <textarea id="taskText" maxlength="12000" placeholder="Например: Реши уравнение 2x + 6 = 14 и объясни решение…"></textarea>
-          <div class="quick-actions" aria-label="Быстрые подсказки"><button type="button" data-prompt="Реши это задание подробно, пошагово и проверь ответ.">✦ Решить пошагово</button><button type="button" data-prompt="Объясни решение максимально простыми словами, как для школьника.">☼ Объясни проще</button><button type="button" data-prompt="Покажи формулы и правила, которые нужны для решения этого задания.">⌘ Нужные формулы</button></div>
-          <div class="submit-row"><span class="privacy-note"><span>🔒</span> Ключ API защищён на сервере</span><button id="askAssistant" type="button">Решить задание <span>→</span></button></div>
-          <div id="aiReply" class="ai-reply hidden" aria-live="polite"></div>
-          <div class="reply-actions hidden" id="replyActions"><button type="button" id="copyAnswer">Копировать ответ</button><button type="button" id="explainAgain">Объяснить проще</button></div>
-          <div class="recent-box hidden" id="recentBox"><div class="recent-heading"><b>Недавние задания</b><button type="button" id="clearRecent">Очистить</button></div><div id="recentList"></div></div>
-          <div class="card-footnote">Проверяй ответы и ход решения — ИИ иногда может ошибаться.</div>
-        </section>
+
+        <div class="input-method-title"><span>А</span> ДОБАВЬ СВОЁ ЗАДАНИЕ</div>
+        <label class="upload-zone" id="uploadZone" for="photoInput">
+          <span class="upload-icon-wrap">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="28" rx="7"></rect><circle cx="24" cy="24" r="7"></circle><path d="M16 10l2-4h12l2 4"></path><path d="M35 16h.01"></path></svg>
+          </span>
+          <b>Перетащи фотографию сюда</b>
+          <span class="upload-sub">или выбери изображение на своём устройстве</span>
+          <span class="upload-button"><span>＋</span> Выбрать фото</span>
+          <small>JPG, PNG или WEBP · до 10 МБ</small>
+          <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        </label>
+
+        <div class="photo-preview hidden" id="photoPreview">
+          <img id="photoImage" alt="Предпросмотр задания">
+          <div class="photo-meta"><b id="photoName">Фото задания</b><small>Изображение готово к отправке</small><button class="remove-photo" id="removePhoto" type="button">Удалить фото ×</button></div>
+        </div>
+
+        <div class="or-divider"><span>ИЛИ НАПИШИ ТЕКСТОМ</span></div>
+        <label class="prompt-label" for="taskText">ТВОЁ ЗАДАНИЕ</label>
+        <textarea id="taskText" maxlength="12000" placeholder="Например: Реши уравнение 2x + 6 = 14 и объясни решение…"></textarea>
+        <div class="quick-actions" aria-label="Быстрые подсказки">
+          <button type="button" data-prompt="Реши это задание подробно, пошагово и проверь ответ."><span>✳</span> Пошаговое решение</button>
+          <button type="button" data-prompt="Объясни решение максимально простыми словами, как для школьника."><span>☼</span> Объясни проще</button>
+          <button type="button" data-prompt="Покажи формулы и правила, которые нужны для решения этого задания."><span>⌘</span> Формулы и правила</button>
+        </div>
+        <div class="submit-row">
+          <span class="privacy-note"><span>⌑</span> Фото и текст отправляются помощнику для анализа</span>
+          <button id="askAssistant" type="button">Разобрать задание <span>↗</span></button>
+        </div>
+        <div id="aiReply" class="ai-reply hidden" aria-live="polite"></div>
+        <div class="reply-actions hidden" id="replyActions"><button type="button" id="copyAnswer">Копировать ответ</button><button type="button" id="explainAgain">Объяснить проще</button></div>
+        <div class="recent-box hidden" id="recentBox"><div class="recent-heading"><b>Твои недавние задания</b><button type="button" id="clearRecent">Очистить</button></div><div id="recentList"></div></div>
+        <div class="card-footnote"><span>✦</span> Используй решение, чтобы разобраться в теме. ИИ может ошибаться — проверяй важные ответы.</div>
+      </section>
+      <div class="workspace-footnote"><span>✳</span> Можно отправить фото, текст или совместить оба способа.</div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-kicker"><span>02</span> ВСЁ ПРОСТО</div>
+      <div class="how-heading"><h2>Три шага —<br><span>и стало понятно.</span></h2><p>Никакой лишней сложности. Просто покажи, что нужно решить, и изучи объяснение.</p></div>
+      <div class="how-grid">
+        <article class="how-card how-card-one"><div class="how-number">01</div><div class="how-icon">↥</div><h3>Отправь задание</h3><p>Загрузи фото страницы или напиши условие в поле помощника.</p><span class="how-decoration">PHOTO / TEXT</span></article>
+        <article class="how-card how-card-two"><div class="how-number">02</div><div class="how-icon">✳</div><h3>Получи разбор</h3><p>ИИ проанализирует условие и подготовит последовательное решение.</p><span class="how-decoration">THINK / SOLVE</span></article>
+        <article class="how-card how-card-three"><div class="how-number">03</div><div class="how-icon">✓</div><h3>Пойми результат</h3><p>Изучи шаги, скопируй ответ или попроси объяснить ещё проще.</p><span class="how-decoration">LEARN / GROW</span></article>
       </div>
     </section>
 
-    <section class="section videos-section" id="videos">
-      <div class="videos-heading"><div><div class="eyebrow">СМОТРИ И ПОНИМАЙ</div><h2>Видеообзоры</h2><p>Короткие объяснения, которые помогают разобраться в теме.</p></div><span class="videos-count">СЛЕДУЮЩИЙ ШАГ <b>↓</b></span></div>
+    <section class="videos-section" id="videos">
+      <div class="section-kicker"><span>03</span> УЧИСЬ В СВОЁМ ТЕМПЕ</div>
+      <div class="videos-heading"><div><h2>Видеообзоры<span>.[</span> скоро <span>]</span></h2><p>Короткие разборы и полезные объяснения для учёбы.</p></div><span class="videos-count">СМОТРИ И ПОНИМАЙ <b>↗</b></span></div>
       <div class="video-grid">
-        <article class="video-card"><div class="video-thumb thumb-math"><span class="play-icon">▶</span><span class="thumb-label">МАТЕМАТИКА</span><span class="math-art">x² + y²</span></div><div class="video-info"><span>5–7 КЛАССЫ</span><b>Как решать линейные уравнения</b><small>Разбираем логику решения по шагам</small></div></article>
-        <article class="video-card"><div class="video-thumb thumb-language"><span class="play-icon">▶</span><span class="thumb-label">РУССКИЙ ЯЗЫК</span><span class="letter-art">Аа</span></div><div class="video-info"><span>6–8 КЛАССЫ</span><b>Причастный оборот без путаницы</b><small>Правило, примеры и типичные ошибки</small></div></article>
-        <article class="video-card"><div class="video-thumb thumb-physics"><span class="play-icon">▶</span><span class="thumb-label">ФИЗИКА</span><span class="physics-art">v = s/t</span></div><div class="video-info"><span>7 КЛАСС</span><b>Скорость, путь и время</b><small>Учимся применять формулы в задачах</small></div></article>
+        <article class="video-card"><div class="video-thumb thumb-math"><span class="thumb-label">МАТЕМАТИКА</span><span class="math-art">x² + y²</span><span class="play-icon">▶</span><span class="video-duration">06:24</span></div><div class="video-info"><span>5–7 КЛАССЫ</span><b>Линейные уравнения без паники</b><small>Разбираем логику решения по шагам</small></div></article>
+        <article class="video-card"><div class="video-thumb thumb-language"><span class="thumb-label">РУССКИЙ ЯЗЫК</span><span class="letter-art">Аа</span><span class="play-icon">▶</span><span class="video-duration">08:12</span></div><div class="video-info"><span>6–8 КЛАССЫ</span><b>Причастный оборот без путаницы</b><small>Правило, примеры и типичные ошибки</small></div></article>
+        <article class="video-card"><div class="video-thumb thumb-physics"><span class="thumb-label">ФИЗИКА</span><span class="physics-art">v = s/t</span><span class="play-icon">▶</span><span class="video-duration">05:48</span></div><div class="video-info"><span>7 КЛАСС</span><b>Скорость, путь и время</b><small>Учимся применять формулы в задачах</small></div></article>
       </div>
-      <p class="video-disclaimer">Видеообзоры пока представлены как макеты раздела — реальные видеоролики можно добавить позже.</p>
+      <p class="video-disclaimer"><span>i</span> Карточки пока демонстрационные: реальные видеоролики ещё не подключены.</p>
     </section>
   </main>
 
   <section class="book-squishy-section" id="book-squishy">
     <div class="book-squishy-copy">
-      <div class="eyebrow">МАЛЕНЬКАЯ ПАУЗА МЕЖДУ ЗАДАНИЯМИ</div>
-      <h2>Потрогай <span>учёбу</span></h2>
-      <p>Мягкий учебник-сквиш. Нажми и отпусти — он приятно сожмётся и плавно вернётся обратно.</p>
-      <span class="book-hint"><span class="hint-dot"></span> Нажми на учебник мышкой или пальцем</span>
+      <div class="section-kicker"><span>04</span> ВРЕМЯ ПЕРЕЗАГРУЗИТЬСЯ</div>
+      <h2>Немного <span>мягкости.</span></h2>
+      <p>Наш учебный сквиш никуда не торопится. Нажми и почувствуй, как он мягко проминается и упруго возвращается обратно.</p>
+      <span class="book-hint"><span class="hint-dot"></span> Попробуй нажать и отпустить</span>
     </div>
     <div class="book-stage">
       <button class="book-squishy" id="bookSquishy" type="button" aria-label="Сжать мягкий учебник русского языка за 8 класс">
@@ -117,11 +164,17 @@
         <span class="book-gloss" aria-hidden="true"></span>
       </button>
       <span class="book-shadow" aria-hidden="true"></span>
+      <span class="book-sparkle sparkle-a">✳</span><span class="book-sparkle sparkle-b">✦</span>
     </div>
     <a class="book-source" href="https://media.prosv.ru/content/item/16443/" target="_blank" rel="noopener">Учебник 2026 · Просвещение ↗</a>
   </section>
 
-  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a><span>Твой помощник в учёбе.</span><div class="publisher"><b>Издатель — Артём Филимонов</b><a id="publisherTikTok" href="https://www.tiktok.com/@_.artemcik._" target="_blank" rel="noopener">TikTok: @_.artemcik._ ↗</a></div><span>© 2026 GdzRX</span></footer>
-  <script src="app.js"></script>
+  <footer class="site-footer">
+    <a class="brand" href="#"><span class="brand-mark"><span>G</span><i>✳</i></span><span class="brand-word">Gdz<span>RX</span></span></a>
+    <span class="footer-motto">Помогаем понять, а не просто списать.</span>
+    <div class="publisher"><b>Издатель — Артём Филимонов</b><a id="publisherTikTok" href="https://www.tiktok.com/@_.artemcik._" target="_blank" rel="noopener">TikTok: @_.artemcik._ ↗</a></div>
+    <span class="copyright">© 2026 GdzRX</span>
+  </footer>
+  <script src="app.js?v=20261213-redesign"></script>
 </body>
 </html>
