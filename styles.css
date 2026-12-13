@@ -243,3 +243,57 @@ footer .brand-mark{box-shadow:0 6px 22px rgba(255,138,69,.25)}
  background:rgba(255,255,255,.09)!important;
  border-color:rgba(255,255,255,.18)!important;
 }
+
+
+/* GdzRX: one continuous visual identity across the entire page */
+html,body{background:#171b38!important}
+body.assistant-page{
+ color:#fff!important;
+ background:
+  radial-gradient(ellipse at 76% 18%,#5140a8 0%,transparent 43%),
+  radial-gradient(ellipse at 7% 78%,rgba(176,82,120,.38) 0%,transparent 37%),
+  radial-gradient(ellipse at 52% 105%,rgba(81,64,168,.32) 0%,transparent 48%),
+  linear-gradient(125deg,#171b38 0%,#22224c 60%,#191d3e 100%)!important;
+ background-attachment:fixed!important;
+}
+.topbar{
+ background:rgba(23,27,56,.82)!important;
+ border-bottom:1px solid rgba(255,255,255,.13)!important;
+ backdrop-filter:blur(20px)!important;
+}
+.assistant-hero{
+ background:
+  radial-gradient(ellipse at 76% 45%,rgba(81,64,168,.40) 0%,transparent 43%),
+  radial-gradient(ellipse at 7% 100%,rgba(176,82,120,.18) 0%,transparent 37%),
+  linear-gradient(125deg,rgba(23,27,56,.72),rgba(34,34,76,.58) 60%,rgba(25,29,62,.72))!important;
+}
+.book-squishy-section{
+ background:
+  radial-gradient(ellipse at 76% 45%,#5140a8 0%,transparent 43%),
+  radial-gradient(ellipse at 7% 100%,rgba(176,82,120,.38) 0%,transparent 37%),
+  linear-gradient(125deg,#171b38,#22224c 60%,#191d3e)!important;
+ border-top:1px solid rgba(255,255,255,.13)!important;
+}
+footer{
+ background:linear-gradient(125deg,rgba(23,27,56,.94),rgba(34,34,76,.90) 60%,rgba(25,29,62,.96))!important;
+ border-top:1px solid rgba(255,255,255,.14)!important;
+ color:#c0c4dd!important;
+}
+footer .brand{color:#fff!important}
+.assistant-card{
+ background:linear-gradient(145deg,rgba(49,51,91,.97),rgba(24,30,62,.98))!important;
+ border:1px solid rgba(211,199,255,.28)!important;
+ box-shadow:0 30px 100px rgba(0,0,0,.38),0 0 70px rgba(157,139,255,.20)!important;
+}
+.upload-zone{
+ background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(157,139,255,.16))!important;
+ border-color:rgba(205,195,255,.62)!important;
+}
+#taskText,.photo-preview,.ai-reply{
+ background:rgba(13,19,42,.78)!important;
+ border-color:rgba(255,255,255,.20)!important;
+}
+.hero-points span,.top-cta,.book-hint{
+ background:rgba(255,255,255,.09)!important;
+ border-color:rgba(255,255,255,.20)!important;
+}
