@@ -156,13 +156,13 @@ if(bookSquishy){
   releaseTimer=setTimeout(()=>bookSquishy.classList.remove("is-releasing"),760);
  };
  bookSquishy.addEventListener("pointerdown",pressBook);
- ["pointerup","pointercancel","pointerleave"].forEach(type=>bookSquishy.addEventListener(type,releaseBook));
+ ["pointerup","pointercancel","lostpointercapture"].forEach(type=>bookSquishy.addEventListener(type,releaseBook));
  bookSquishy.addEventListener("keydown",event=>{
   if(event.code==="Space"||event.code==="Enter"){event.preventDefault();pressBook();}
  });
  bookSquishy.addEventListener("keyup",event=>{
   if(event.code==="Space"||event.code==="Enter"){event.preventDefault();releaseBook();}
  });
- bookSquishy.addEventListener("blur",releaseBook);
+ bookSquishy.addEventListener("blur",releaseBook);\n window.addEventListener("blur",releaseBook);
 }
 })();
