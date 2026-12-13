@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08091d"/><stop offset=".55" stop-color="#171044"/><stop offset="1" stop-color="#090b20"/></linearGradient>
+ <linearGradient id="gold"><stop stop-color="#ff7a18"/><stop offset=".5" stop-color="#ffd36a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+ <linearGradient id="violet"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#6429dc"/></linearGradient>
+ <linearGradient id="page" x2="0" y2="1"><stop stop-color="#fff5c9"/><stop offset="1" stop-color="#c5b7ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" rx="34" fill="url(#bg)"/>
+<g opacity=".18" stroke="#9d7bff" fill="none" stroke-width="2">
+ <path d="M55 95l20-20 20 20-20 20zM1080 90l20-20 20 20-20 20zM80 500q30-40 60 0t60 0M1030 500q30-40 60 0t60 0"/>
+ <circle cx="170" cy="250" r="44"/><circle cx="1030" cy="270" r="54"/>
+</g>
+<ellipse cx="600" cy="315" rx="485" ry="220" fill="none" stroke="url(#gold)" stroke-width="8" opacity=".9" transform="rotate(-13 600 315)" filter="url(#glow)"/>
+<ellipse cx="600" cy="315" rx="500" ry="230" fill="none" stroke="#8c52ff" stroke-width="5" opacity=".8" transform="rotate(13 600 315)"/>
+<g filter="url(#glow)">
+ <text x="600" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="150" font-weight="900" letter-spacing="-8" fill="#f7f4ff">Gdz<tspan fill="url(#gold)">RX</tspan></text>
+</g>
+<text x="600" y="292" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#f6edff">Твой ИИ-помощник для учёбы</text>
+<g transform="translate(340 345)" filter="url(#glow)">
+ <path d="M0 40Q110 0 220 50V180Q110 130 0 170Z" fill="url(#page)" stroke="#b99cff" stroke-width="5"/>
+ <path d="M220 50Q330 0 440 40V170Q330 130 220 180Z" fill="url(#page)" stroke="#b99cff" stroke-width="5"/>
+ <path d="M220 50V180" stroke="#7d61c9" stroke-width="5"/>
+ <g stroke="#9a87cf" stroke-width="3" opacity=".6"><path d="M30 75h150M30 100h150M30 125h150M260 75h150M260 100h150M260 125h150"/></g>
+</g>
+<g transform="translate(870 355) rotate(25)" filter="url(#glow)">
+ <rect x="0" y="0" width="38" height="180" rx="12" fill="url(#gold)"/><path d="M0 180l19 42 19-42z" fill="#f1d3a2"/><path d="M0 0h38v25H0z" fill="#7b54e9"/>
+</g>
+<g transform="translate(75 390)" font-family="Arial,sans-serif" font-weight="700">
+ <rect width="255" height="88" rx="22" fill="#17143b" stroke="#a27cff" stroke-width="2"/><text x="127" y="38" fill="#ffd17a" text-anchor="middle" font-size="26">📷  РЕШЕНИЕ ПО ФОТО</text><text x="127" y="68" fill="#d9d2ff" text-anchor="middle" font-size="18">Загрузи задание</text>
+ <rect x="795" width="255" height="88" rx="22" fill="#17143b" stroke="#a27cff" stroke-width="2"/><text x="922" y="38" fill="#ffd17a" text-anchor="middle" font-size="26">⚡ ПОШАГОВО</text><text x="922" y="68" fill="#d9d2ff" text-anchor="middle" font-size="18">Понятные объяснения</text>
+</g>
+<text x="600" y="590" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#b9b1df">GdzRX · Решай задания и учись с комфортом</text>
+</svg>
