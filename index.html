@@ -47,9 +47,12 @@
 
         <div class="or-divider"><span>ИЛИ НАПИШИ ЗАДАНИЕ</span></div>
         <label class="prompt-label" for="taskText">Текст задания</label>
-        <textarea id="taskText" placeholder="Например: Реши уравнение 2x + 6 = 14 и объясни решение…"></textarea>
+        <textarea id="taskText" maxlength="12000" placeholder="Например: Реши уравнение 2x + 6 = 14 и объясни решение…"></textarea>
+        <div class="quick-actions" aria-label="Быстрые подсказки"><button type="button" data-prompt="Реши это задание подробно, пошагово и проверь ответ.">✦ Решить пошагово</button><button type="button" data-prompt="Объясни решение максимально простыми словами, как для школьника.">☼ Объясни проще</button><button type="button" data-prompt="Покажи формулы и правила, которые нужны для решения этого задания.">⌘ Нужные формулы</button></div>
         <div class="submit-row"><span class="privacy-note"><span>🔒</span> Ключ API защищён на сервере</span><button id="askAssistant" type="button">Решить задание <span>→</span></button></div>
         <div id="aiReply" class="ai-reply hidden" aria-live="polite"></div>
+        <div class="reply-actions hidden" id="replyActions"><button type="button" id="copyAnswer">Копировать ответ</button><button type="button" id="explainAgain">Объяснить проще</button></div>
+        <div class="recent-box hidden" id="recentBox"><div class="recent-heading"><b>Недавние задания</b><button type="button" id="clearRecent">Очистить</button></div><div id="recentList"></div></div>
         <div class="card-footnote">Проверяй ответы и ход решения — ИИ иногда может ошибаться.</div>
       </section>
       <div class="hero-bottom-note"><span class="tiny-star">✦</span> Учись понимать, а не просто переписывать ответы.</div>
@@ -66,7 +69,7 @@
     </section>
   </main>
 
-  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a><span>Твой помощник в учёбе.</span><span>© 2026 GdzRX</span></footer>
+  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a><span>Твой помощник в учёбе.</span><div class="publisher"><b>Издатель — Артём Филимонов</b><a id="publisherTikTok" href="#" target="_blank" rel="noopener">TikTok: добавить ссылку</a></div><span>© 2026 GdzRX</span></footer>
   <script src="app.js"></script>
 </body>
 </html>
