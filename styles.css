@@ -143,3 +143,49 @@ footer .brand-mark{width:28px;height:28px;font-size:16px}
 @keyframes book-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @media(max-width:700px){.book-squishy-section{grid-template-columns:1fr;gap:6px;padding:48px 20px 27px;text-align:center}.book-squishy-copy{justify-self:center}.book-squishy-copy p{margin-inline:auto}.book-hint{margin-top:16px}.book-stage{min-height:260px}.book-squishy{width:158px}.book-source{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.book-squishy{animation:none}.book-squishy,.book-squishy.is-releasing{transition:transform .15s ease}}
+
+
+/* Softer, more elastic book squishy + refined visual polish */
+:root{--soft-orange:#ffb477;--soft-lilac:#b7a8ff}
+.topbar{box-shadow:0 10px 35px #0002}
+.brand{transition:transform .25s ease}
+.brand:hover{transform:translateY(-2px)}
+.top-cta{transition:background .22s ease,border-color .22s ease,transform .22s ease}
+.top-cta:hover{background:#ffffff12;border-color:#ffb47766;transform:translateY(-2px)}
+.hero-intro h1 span{filter:drop-shadow(0 8px 24px #ff986022)}
+.assistant-card{position:relative}
+.assistant-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#ffffff30,#ffffff00 35%,#a58fff30 70%,#ffb47722);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+#taskText{transition:border-color .22s ease,box-shadow .22s ease,background .22s ease}
+#taskText:focus{background:#101827}
+#askAssistant{position:relative;overflow:hidden}
+#askAssistant:after{content:"";position:absolute;inset:-40% auto -40% -50%;width:35%;transform:rotate(18deg);background:#ffffff38;filter:blur(8px);transition:left .55s ease}
+#askAssistant:hover:after{left:130%}
+.book-squishy{will-change:transform,border-radius;transform-origin:50% 58%;overflow:visible;isolation:isolate}
+.book-squishy img{transform-origin:50% 55%;transition:transform .46s cubic-bezier(.2,.8,.2,1),border-radius .46s ease,filter .35s ease;box-shadow:inset 0 0 0 1px #ffffff20}
+.book-squishy:after{content:"";position:absolute;z-index:3;inset:3px;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 20%,#ffffff3b 48%,transparent 75%);transform:translateX(-35%) skewX(-12deg);transition:opacity .25s ease,transform .65s ease}
+.book-squishy.is-squishing{animation:none;filter:saturate(1.16) brightness(1.06);border-radius:15px 19px 16px 14px/9px 13px 10px 8px;transform:rotateY(-2deg) rotateZ(-1deg) scaleX(1.17) scaleY(.73) translateY(13px);box-shadow:7px 7px 0 -4px #d4dfaa,11px 11px 0 -6px #879c59,13px 13px 22px #0009}
+.book-squishy.is-squishing img{transform:scaleX(.96) scaleY(.96) skewY(1deg);border-radius:13px 17px 15px 12px}
+.book-squishy.is-squishing:after{opacity:1;transform:translateX(110%) skewX(-12deg)}
+.book-squishy.is-releasing{animation:book-rubber-return .92s cubic-bezier(.18,.9,.28,1) both;transition:none}
+.book-squishy.is-releasing img{animation:cover-rubber-return .92s cubic-bezier(.18,.9,.28,1) both}
+@keyframes book-rubber-return{
+ 0%{transform:rotateY(-2deg) rotateZ(-1deg) scaleX(1.17) scaleY(.73) translateY(13px);border-radius:15px 19px 16px 14px}
+ 38%{transform:rotateY(-11deg) rotateZ(-6deg) scaleX(.94) scaleY(1.11) translateY(-7px);border-radius:6px 11px 10px 6px}
+ 62%{transform:rotateY(-7deg) rotateZ(-3deg) scaleX(1.045) scaleY(.97) translateY(2px)}
+ 82%{transform:rotateY(-10deg) rotateZ(-5.5deg) scaleX(.99) scaleY(1.025) translateY(-1px)}
+ 100%{transform:rotateY(-9deg) rotateZ(-5deg) scale(1) translateY(0);border-radius:8px 13px 13px 8px}
+}
+@keyframes cover-rubber-return{
+ 0%{transform:scaleX(.96) scaleY(.96) skewY(1deg)}
+ 40%{transform:scaleX(1.035) scaleY(1.035) skewY(-1deg)}
+ 68%{transform:scaleX(.985) scaleY(.99) skewY(.35deg)}
+ 100%{transform:scale(1) skewY(0)}
+}
+.book-stage:has(.is-squishing) .book-shadow{transform:scaleX(.68) scaleY(.8);opacity:.85}
+.book-stage:has(.is-releasing) .book-shadow{transform:scaleX(1.08);opacity:.5}
+.book-squishy:active{outline:none}
+@media(hover:hover) and (pointer:fine){.book-squishy:not(.is-squishing):hover{filter:brightness(1.07) saturate(1.08)}}
+@media(prefers-reduced-motion:reduce){
+ .book-squishy.is-releasing,.book-squishy.is-releasing img{animation:none!important}
+ .book-squishy.is-squishing{transform:scale(.94)!important}
+}
