@@ -140,4 +140,29 @@ button.addEventListener("click",async()=>{
   button.innerHTML='Решить задание <span>→</span>';
  }
 });
+
+const bookSquishy=$("#bookSquishy");
+if(bookSquishy){
+ let releaseTimer;
+ const pressBook=()=>{
+  clearTimeout(releaseTimer);
+  bookSquishy.classList.remove("is-releasing");
+  bookSquishy.classList.add("is-squishing");
+ };
+ const releaseBook=()=>{
+  if(!bookSquishy.classList.contains("is-squishing"))return;
+  bookSquishy.classList.remove("is-squishing");
+  bookSquishy.classList.add("is-releasing");
+  releaseTimer=setTimeout(()=>bookSquishy.classList.remove("is-releasing"),760);
+ };
+ bookSquishy.addEventListener("pointerdown",pressBook);
+ ["pointerup","pointercancel","pointerleave"].forEach(type=>bookSquishy.addEventListener(type,releaseBook));
+ bookSquishy.addEventListener("keydown",event=>{
+  if(event.code==="Space"||event.code==="Enter"){event.preventDefault();pressBook();}
+ });
+ bookSquishy.addEventListener("keyup",event=>{
+  if(event.code==="Space"||event.code==="Enter"){event.preventDefault();releaseBook();}
+ });
+ bookSquishy.addEventListener("blur",releaseBook);
+}
 })();
