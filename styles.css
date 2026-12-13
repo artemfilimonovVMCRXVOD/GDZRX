@@ -193,3 +193,53 @@ footer{
   box-shadow:0 18px 55px rgba(0,0,0,.28),0 0 34px rgba(130,111,255,.08);
 }
 .book-squishy-section,.squishy-section{color:var(--text)}
+
+
+/* Полноэкранная тема по образцу секции со сквишем */
+html,body{min-height:100%;background:#191d3e!important}
+body{
+ background:
+  radial-gradient(ellipse at 76% 18%,rgba(81,64,168,.82) 0%,transparent 43%),
+  radial-gradient(ellipse at 7% 78%,rgba(176,82,120,.34) 0%,transparent 37%),
+  radial-gradient(ellipse at 50% 100%,rgba(81,64,168,.30) 0%,transparent 48%),
+  linear-gradient(125deg,#171b38 0%,#22224c 60%,#191d3e 100%)!important;
+ background-attachment:fixed!important;
+ color:#fff;
+}
+.topbar{
+ background:rgba(23,27,56,.76)!important;
+ border-bottom:1px solid rgba(255,255,255,.13)!important;
+ backdrop-filter:blur(20px);
+}
+.assistant-hero{
+ background:transparent!important;
+}
+.book-squishy-section{
+ background:transparent!important;
+ border-top:1px solid rgba(255,255,255,.10);
+}
+footer{
+ background:linear-gradient(180deg,rgba(34,34,76,.58),rgba(23,27,56,.88))!important;
+ border-top:1px solid rgba(255,255,255,.14)!important;
+ color:#c0c4dd!important;
+ backdrop-filter:blur(16px);
+}
+footer .brand{color:#fff!important}
+footer .brand-mark{box-shadow:0 6px 22px rgba(255,138,69,.25)}
+.assistant-card{
+ background:linear-gradient(145deg,rgba(38,43,78,.94),rgba(21,27,56,.96))!important;
+ border-color:rgba(255,255,255,.20)!important;
+ box-shadow:0 30px 100px rgba(0,0,0,.35),0 0 70px rgba(157,139,255,.16)!important;
+}
+.upload-zone{
+ background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(157,139,255,.13))!important;
+ border-color:rgba(205,195,255,.52)!important;
+}
+#taskText,.photo-preview,.ai-reply{
+ background:rgba(13,19,38,.68)!important;
+ border-color:rgba(255,255,255,.17)!important;
+}
+.hero-points span,.top-cta,.book-hint{
+ background:rgba(255,255,255,.09)!important;
+ border-color:rgba(255,255,255,.18)!important;
+}
