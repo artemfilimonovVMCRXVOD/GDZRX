@@ -14,7 +14,7 @@
 <body class="assistant-page">
   <header class="topbar">
     <a class="brand" href="#" aria-label="GdzRX — главная"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a>
-    <nav class="topnav"><a href="#assistant">Умный помощник</a><a href="#book-squishy">Учебный сквиш</a></nav>
+    <nav class="topnav"><a href="#assistant">Умный помощник</a><a href="#videos">Видеоуроки</a><a href="#book-squishy">Учебный сквиш</a></nav>
     <a class="top-cta" href="#assistant">Решить задание <span>↗</span></a>
   </header>
 
@@ -50,12 +50,31 @@
         <textarea id="taskText" placeholder="Например: Реши уравнение 2x + 6 = 14 и объясни решение…"></textarea>
         <div class="submit-row"><span class="privacy-note"><span>🔒</span> Ключ API защищён на сервере</span><button id="askAssistant" type="button">Решить задание <span>→</span></button></div>
         <div id="aiReply" class="ai-reply hidden" aria-live="polite"></div>
+        <div class="reply-actions hidden" id="replyActions">
+          <button type="button" id="copyAnswer">Копировать ответ</button>
+          <button type="button" id="explainAgain">Объяснить проще</button>
+        </div>
+        <div class="recent-box hidden" id="recentBox">
+          <div class="recent-heading"><b>Недавние задания</b><button type="button" id="clearRecent">Очистить</button></div>
+          <div id="recentList"></div>
+        </div>
         <div class="card-footnote">Проверяй ответы и ход решения — ИИ иногда может ошибаться.</div>
       </section>
       <div class="hero-bottom-note"><span class="tiny-star">✦</span> Учись понимать, а не просто переписывать ответы.</div>
     </section>
 
   </main>
+
+    <section class="videos-section" id="videos">
+      <div class="section-kicker"><span>03</span> УЧИСЬ В СВОЁМ ТЕМПЕ</div>
+      <div class="videos-heading"><div><h2>Видеообзоры<span>.[</span> скоро <span>]</span></h2><p>Короткие разборы и полезные объяснения для учёбы.</p></div><span class="videos-count">СМОТРИ И ПОНИМАЙ <b>↗</b></span></div>
+      <div class="video-grid">
+        <article class="video-card"><div class="video-thumb thumb-math"><span class="thumb-label">МАТЕМАТИКА</span><span class="math-art">x² + y²</span><span class="play-icon">▶</span><span class="video-duration">06:24</span></div><div class="video-info"><span>5–7 КЛАССЫ</span><b>Линейные уравнения без паники</b><small>Разбираем логику решения по шагам</small></div></article>
+        <article class="video-card"><div class="video-thumb thumb-language"><span class="thumb-label">РУССКИЙ ЯЗЫК</span><span class="letter-art">Аа</span><span class="play-icon">▶</span><span class="video-duration">08:12</span></div><div class="video-info"><span>6–8 КЛАССЫ</span><b>Причастный оборот без путаницы</b><small>Правило, примеры и типичные ошибки</small></div></article>
+        <article class="video-card"><div class="video-thumb thumb-physics"><span class="thumb-label">ФИЗИКА</span><span class="physics-art">v = s/t</span><span class="play-icon">▶</span><span class="video-duration">05:48</span></div><div class="video-info"><span>7 КЛАСС</span><b>Скорость, путь и время</b><small>Учимся применять формулы в задачах</small></div></article>
+      </div>
+      <p class="video-disclaimer"><span>i</span> Карточки пока демонстрационные: реальные видеоролики ещё не подключены.</p>
+    </section>
 
 <section class="book-squishy-section" id="book-squishy">
     <div class="book-squishy-copy">
