@@ -415,3 +415,45 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffd18a!important;outline
  .book-squishy-section{grid-template-columns:1fr;padding:48px 22px 30px}
  .book-stage{min-height:285px}
 }
+
+
+/* Cohesive finish: same soft violet atmosphere from header to footer */
+body.assistant-page{overflow-x:hidden}
+.topbar,.assistant-hero,.book-squishy-section,footer{position:relative}
+.topbar:after{
+ content:"";position:absolute;left:6%;right:6%;bottom:-1px;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(201,184,255,.42),rgba(255,201,119,.24),transparent);
+ pointer-events:none
+}
+.assistant-hero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:
+  radial-gradient(circle at 18% 20%,rgba(188,171,255,.10),transparent 25%),
+  radial-gradient(circle at 88% 78%,rgba(255,190,154,.08),transparent 24%);
+}
+.assistant-card{position:relative;overflow:hidden}
+.assistant-card:before{
+ content:"";position:absolute;left:24px;right:24px;top:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);
+ pointer-events:none
+}
+#askAssistant,.upload-button{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+#askAssistant:hover,.upload-zone:hover .upload-button{
+ transform:translateY(-2px);filter:brightness(1.06);
+ box-shadow:0 12px 30px rgba(190,157,255,.28)!important
+}
+#askAssistant:active,.upload-zone:active .upload-button{transform:translateY(1px) scale(.985)}
+.book-squishy-section{
+ background:
+  radial-gradient(ellipse at 76% 45%,rgba(81,64,168,.95) 0%,transparent 43%),
+  radial-gradient(ellipse at 7% 100%,rgba(176,82,120,.48) 0%,transparent 39%),
+  linear-gradient(125deg,#171b38 0%,#22224c 60%,#191d3e 100%)!important;
+}
+.book-squishy-section:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 28%,rgba(9,11,35,.10));
+}
+footer{backdrop-filter:blur(20px)}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
