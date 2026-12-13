@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>GdzRX — готовые домашние задания</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GdzRX — главная"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a>
+    <nav class="topnav">
+      <a href="#classes">Классы</a><a href="#library">Учебники</a><a href="#photo">По фото</a><a href="#materials">Материалы</a><a href="#videos">Видео</a><a href="#favorites">Избранное</a>
+    </nav>
+    <a class="profile-link" href="#account">Профиль ↗</a><button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> РЕШЕНИЯ И ОБЪЯСНЕНИЯ</div>
+        <h1>Домашние задания.<br><span class="orange">Без лишней суеты.</span></h1>
+        <p>Выбери класс, предмет и учебник — найди нужное задание и разберись в решении.</p>
+        <form class="searchbar" id="searchForm">
+          <span class="search-icon">⌕</span>
+          <input id="globalSearch" type="search" placeholder="Поиск по предмету, учебнику или автору…" autocomplete="off">
+          <button type="submit">Найти <span>→</span></button>
+        </form>
+        <div class="quick-tags"><span>Популярное:</span><button data-query="Математика">Математика</button><button data-query="Виленкин">Виленкин</button><button data-query="Английский язык">Английский</button></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="book-stack"><div class="book book-back"></div><div class="book book-mid"></div><div class="book book-front"><b>RX</b><span>STUDY<br>SMART</span></div></div>
+        <div class="art-chip chip-top">1—11 <small>КЛАССЫ</small></div>
+        <div class="art-chip chip-bottom"><span class="orange">✓</span> Разбирайся, а не зубри</div>
+      </div>
+    </section>
+
+    <section class="section" id="classes">
+      <div class="section-heading"><div><div class="eyebrow">НАЧНИ ОТСЮДА</div><h2>Выбери свой класс</h2></div><span class="section-note">1–11 классы</span></div>
+      <div class="class-grid" id="classGrid"></div>
+    </section>
+
+    <section class="section" id="subjects">
+      <div class="section-heading"><div><div class="eyebrow">КАТАЛОГ</div><h2 id="subjectTitle">Популярные предметы</h2></div><span class="section-note" id="selectedClassLabel">Выбери класс выше</span></div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
+
+    <section class="section" id="popular">
+      <div class="section-heading"><div><div class="eyebrow">ЧАСТО ИЩУТ</div><h2>Популярные учебники</h2></div></div>
+      <div class="book-list" id="bookList">
+        <button class="book-row" data-book="Математика · 6 класс · Виленкин"><span class="book-icon">∑</span><span><b>Математика · 6 класс</b><small>Виленкин · учебник</small></span><span class="row-arrow">↗</span></button>
+        <button class="book-row" data-book="Алгебра · 7 класс · Макарычев"><span class="book-icon">x²</span><span><b>Алгебра · 7 класс</b><small>Макарычев · учебник</small></span><span class="row-arrow">↗</span></button>
+        <button class="book-row" data-book="Русский язык · 7 класс · Ладыженская"><span class="book-icon">АЯ</span><span><b>Русский язык · 7 класс</b><small>Ладыженская · учебник</small></span><span class="row-arrow">↗</span></button>
+        <button class="book-row" data-book="Английский язык · 6 класс · Ваулина"><span class="book-icon">EN</span><span><b>Английский язык · 6 класс</b><small>Ваулина · Spotlight</small></span><span class="row-arrow">↗</span></button>
+      </div>
+    </section>
+
+
+    <section class="section photo-tool" id="photo">
+      <div class="photo-copy"><div class="eyebrow">УМНЫЙ ПОМОЩНИК</div><h2>ГДЗ по фотографии</h2><p>Добавь снимок задания или выбери изображение с устройства. Фото можно подготовить для отправки в сервис распознавания.</p></div>
+      <label class="upload-zone" for="photoInput"><span class="upload-symbol">↑</span><b>Загрузи фото задания</b><small>JPG, PNG или WEBP · до 10 МБ</small><span class="upload-action">Выбрать изображение</span><input id="photoInput" type="file" accept="image/*" hidden></label>
+      <div class="photo-preview hidden" id="photoPreview"><img id="photoImage" alt="Предпросмотр задания"><div><b id="photoName"></b><small>Фото выбрано. Для автоматического решения потребуется подключить ИИ-сервис.</small><button class="text-btn" id="removePhoto">Удалить фото ×</button></div></div>
+      <div class="ai-text-box"><label for="taskText">Или напиши условие задания текстом</label><textarea id="taskText" placeholder="Например: Реши уравнение 3x + 5 = 20"></textarea><button id="askAssistant">Подготовить разбор →</button><div id="aiReply" class="ai-reply hidden"></div><small>Сейчас доступна подготовка запроса. Для настоящего ИИ-ответа требуется подключить модель и защищённый серверный ключ.</small></div>
+    </section>
+    <section class="section library" id="library">
+      <div class="section-heading"><div><div class="eyebrow">БИБЛИОТЕКА</div><h2>Каталог учебников</h2></div><span class="section-note">Фильтруй и выбирай пособие</span></div>
+      <div class="filters"><input id="catalogFilter" type="search" placeholder="Название, автор или издательство"><select id="gradeFilter"><option value="">Все классы</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select id="subjectFilter"><option value="">Все предметы</option><option>Математика</option><option>Алгебра</option><option>Геометрия</option><option>Русский язык</option><option>Английский язык</option><option>Физика</option><option>Химия</option><option>История</option><option>Биология</option><option>География</option></select></div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+    <section class="section" id="favorites"><div class="section-heading"><div><div class="eyebrow">ТВОЯ ПОДБОРКА</div><h2>Избранные учебники</h2></div></div><div id="favoriteList" class="favorite-list"><p class="muted">Пока ничего не добавлено.</p></div></section>
+    <section class="section feature-grid" id="materials">
+      <div class="section-heading"><div><div class="eyebrow">ПОЛЕЗНОЕ ДЛЯ УЧЁБЫ</div><h2>Учебные материалы</h2></div><span class="section-note">Справочники и тренировка</span></div>
+      <div class="material-grid">
+        <article class="material-card"><span class="material-icon">π</span><h3>Формулы и правила</h3><p>Краткие шпаргалки по основным темам школьной программы.</p><button data-material="formulas">Открыть справочник →</button></article>
+        <article class="material-card"><span class="material-icon">✓</span><h3>Проверь себя</h3><p>Небольшой тест с проверкой ответов и результатом.</p><button data-material="quiz">Начать тренировку →</button></article>
+        <article class="material-card"><span class="material-icon">▤</span><h3>Словарь терминов</h3><p>Основные понятия по математике, физике и биологии.</p><button data-material="terms">Открыть словарь →</button></article>
+      </div>
+      <div class="material-output hidden" id="materialOutput"></div>
+    </section>
+    <section class="section" id="videos">
+      <div class="section-heading"><div><div class="eyebrow">ОБЪЯСНЯЕМ ПРОСТО</div><h2>Видеоразборы</h2></div><span class="section-note">Раздел готов для подключения уроков</span></div>
+      <div class="video-grid">
+        <article class="video-card"><div class="video-placeholder">▶<small>МАТЕМАТИКА</small></div><b>Как решать линейные уравнения</b><span>Пошаговое объяснение · 5–7 класс</span></article>
+        <article class="video-card"><div class="video-placeholder">▶<small>РУССКИЙ ЯЗЫК</small></div><b>Причастный оборот</b><span>Правило и примеры · 7 класс</span></article>
+        <article class="video-card"><div class="video-placeholder">▶<small>ФИЗИКА</small></div><b>Скорость, путь и время</b><span>Разбор базовых задач · 7 класс</span></article>
+      </div>
+      <p class="section-note video-note">Это демонстрационные карточки. Ссылки на реальные видеоуроки добавляются отдельно после выбора разрешённых источников.</p>
+    </section>
+    <section class="section account-section" id="account">
+      <div><div class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</div><h2>Твой учебный профиль</h2><p>История открытых учебников и сохранённые задания хранятся в этом браузере. Для входа с разных устройств понадобится серверная авторизация.</p></div>
+      <div class="account-panel"><div class="avatar">G</div><div><b>Гость GdzRX</b><small id="profileStats">Избранное и история появятся здесь</small></div><button id="profileAction">Настроить профиль →</button></div>
+    </section>
+    <section class="section" id="recent">
+      <div class="section-heading"><div><div class="eyebrow">ПРОДОЛЖИТЬ</div><h2>Недавно открытые</h2></div><button class="text-btn" id="clearRecent">Очистить ×</button></div>
+      <div id="recentList" class="recent-list"><p class="muted">Пока здесь пусто.</p></div>
+    </section>
+
+
+    <section class="section how" id="how">
+      <div><div class="eyebrow">ПРОСТОЙ ПУТЬ</div><h2>От учебника<br>до задания — три шага</h2></div>
+      <div class="steps"><div class="step"><b>01</b><span>Выбери класс и предмет</span></div><div class="step"><b>02</b><span>Найди свой учебник</span></div><div class="step"><b>03</b><span>Введи номер задания</span></div></div>
+    </section>
+
+    <section class="section results hidden" id="results">
+      <div class="section-heading"><div><div class="eyebrow">ПОИСК</div><h2>Результаты</h2></div><button class="text-btn" id="clearSearch">Сбросить ×</button></div>
+      <div id="resultList"></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a><span>Учись в своём темпе.</span><span>© 2026 GdzRX</span></footer>
+
+  <dialog id="bookDialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Закрыть">×</button>
+    <div class="eyebrow">СТРАНИЦА УЧЕБНИКА</div>
+    <h2 id="dialogTitle">Учебник</h2>
+    <p class="muted">Выбери номер упражнения, чтобы открыть решение.</p>
+    <form id="exerciseForm" class="exercise-form">
+      <label for="exerciseNumber">Номер задания</label>
+      <div class="exercise-entry"><input id="exerciseNumber" type="number" min="1" placeholder="Например, 125" required><button type="submit">Открыть →</button></div>
+    </form>
+    <div class="exercise-tools"><button id="prevExercise" type="button">← Предыдущее</button><button id="nextExercise" type="button">Следующее →</button><button id="favoriteCurrent" type="button">☆ В избранное</button></div>
+    <div id="solutionMessage" class="solution-message">Демонстрационная страница задания. Для реальных ответов нужно подключить легальную базу решений.</div>
+    <div class="discussion"><b>Обсуждение задания</b><p class="muted">Здесь можно задавать вопросы и делиться объяснениями.</p><textarea id="commentText" placeholder="Напиши вопрос или пояснение…"></textarea><button id="sendComment" type="button">Добавить комментарий</button><div id="commentList"></div><div class="answer-feedback"><button id="helpfulAnswer">👍 Полезно</button><button id="notHelpfulAnswer">👎 Не помогло</button><span id="feedbackStatus"></span></div></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
