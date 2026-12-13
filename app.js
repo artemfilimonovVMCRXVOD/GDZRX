@@ -83,7 +83,7 @@ function drawCatalog(){
 }
 function drawFavorites(){
  const items=catalogBooks.filter(b=>favorites.has(b.id)), target=$("#favoriteList");
- target.innerHTML=items.length?items.map(b=>`<div class="result-item">${b.name} · ${b.authors}<button data-open-fav="${b.id}">Открыть →</button></div>`).join(""):'<p class="muted">Пока ничего не добавлено. Нажми ☆ на карточке каталога.</p>';
+ target.innerHTML=items.length?items.map(b=>`<div class="result-item">${b.name} · ${b.authors}<button data-open-fav="${b.id}">Открыть →</button></div>`).join(""):'<p class="muted">Пока ничего не добавлено. Нажми ☆ на карточке учебника.</p>';
  $$("[data-open-fav]",target).forEach(el=>el.addEventListener("click",()=>openBook(catalogBooks.find(b=>b.id===el.dataset.openFav))));
  $("#profileStats").textContent=`Избранное: ${favorites.size} · Недавно открыто: ${recent.length}`;
 }
