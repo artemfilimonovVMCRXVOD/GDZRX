@@ -144,9 +144,44 @@ photoInput.addEventListener("change",()=>{
  const url=URL.createObjectURL(file);$("#photoImage").src=url;$("#photoName").textContent=file.name;$("#photoPreview").classList.remove("hidden");
 });
 $("#removePhoto").addEventListener("click",()=>{photoInput.value="";$("#photoPreview").classList.add("hidden");$("#photoImage").removeAttribute("src");});
-$("#askAssistant").addEventListener("click",()=>{
- const prompt=$("#taskText").value.trim(), reply=$("#aiReply");reply.classList.remove("hidden");
- reply.textContent=prompt?`Запрос подготовлен: «${prompt}». Для генерации настоящего пошагового решения подключи ИИ-модель через серверный API.`:"Сначала напиши условие задания.";
+const GdzRX_AI_ENDPOINT = "https://broad-bonus-ca3fgdzrx-ai.artemfilimonov0683.workers.dev/";
+
+function fileToBase64(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(String(reader.result).split(",")[1]||"");
+  reader.onerror=()=>reject(new Error("Не удалось прочитать фотографию."));
+  reader.readAsDataURL(file);
+ });
+}
+
+$("#askAssistant").addEventListener("click",async()=>{
+ const prompt=$("#taskText").value.trim(), reply=$("#aiReply"), file=photoInput.files?.[0];
+ reply.classList.remove("hidden");
+ if(!prompt&&!file){reply.textContent="Сначала напиши задание или прикрепи фотографию.";return;}
+ const button=$("#askAssistant");
+ button.disabled=true;
+ reply.textContent="GdzRX AI решает задание. Это может занять несколько секунд…";
+ try{
+  const payload={question:prompt};
+  if(file){
+   payload.imageBase64=await fileToBase64(file);
+   payload.mimeType=file.type||"image/jpeg";
+  }
+  const response=await fetch(GdzRX_AI_ENDPOINT,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(payload)
+  });
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.details||data.error||("Ошибка сервера: "+response.status));
+  reply.textContent=data.answer||"ИИ не вернул текстовый ответ. Попробуй ещё раз.";
+ }catch(error){
+  console.error("GdzRX AI:",error);
+  reply.textContent="Не удалось получить ответ от ИИ: "+(error.message||"неизвестная ошибка")+". Попробуй ещё раз.";
+ }finally{
+  button.disabled=false;
+ }
 });
 
 const materialOutput=$("#materialOutput");
