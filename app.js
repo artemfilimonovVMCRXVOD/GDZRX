@@ -40,6 +40,22 @@ $("#removePhoto").addEventListener("click",()=>{
 uploadZone.addEventListener("drop",event=>{
  const file=event.dataTransfer?.files?.[0];if(file)showPhoto(file);
 });
+async function optimizePhoto(file){
+ // Большие снимки уменьшаются перед отправкой, чтобы сократить загрузку.
+ if(file.size<900*1024)return file;
+ try{
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.round(bitmap.width*scale);
+  canvas.height=Math.round(bitmap.height*scale);
+  const ctx=canvas.getContext("2d",{alpha:false});
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  bitmap.close();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.82));
+  return blob&&blob.size<file.size?new File([blob],"gdzrx-photo.jpg",{type:"image/jpeg"}):file;
+ }catch{return file}
+}
 function toBase64(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
@@ -99,8 +115,9 @@ button.addEventListener("click",async()=>{
  try{
   const payload={question};
   if(selectedPhoto){
-   payload.imageBase64=await toBase64(selectedPhoto);
-   payload.mimeType=selectedPhoto.type;
+   const compactPhoto=await optimizePhoto(selectedPhoto);
+   payload.imageBase64=await toBase64(compactPhoto);
+   payload.mimeType=compactPhoto.type;
   }
   const response=await fetch(endpoint,{
    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
