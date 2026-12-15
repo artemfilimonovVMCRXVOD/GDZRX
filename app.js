@@ -31,13 +31,16 @@ function escapeHtml(value){
 }
 function renderAnswer(value){
  let source=String(value||"").replace(/\r\n?/g,"\n");
- // LaTeX-формулы, выданные отдельной строкой без скобок, автоматически форматируются.
+ source=source.replace(/\x60{3}(?:latex|tex|math)\s*([\s\S]*?)\x60{3}/gi,(_,formula)=>"\\["+formula.trim()+"\\]");
+ // Формулы без скобок автоматически выделяются; поясняющий текст остаётся обычным.
  source=source.split("\n").map(line=>{
-  const trimmed=line.trim();
-  if(trimmed && /\\(frac|dfrac|tfrac|sqrt|sum|int|lim|cdot|times|div|pi|leq|geq)|\\begin\{|\^[{0-9a-z]/.test(trimmed) && !/\\\(|\\\[|\$/.test(trimmed)){
-   return "\\["+trimmed+"\\]";
-  }
-  return line;
+  if(/\\\(|\\\[|\$/.test(line))return line;
+  const match=line.match(/\\(?:frac|dfrac|tfrac|sqrt|sum|int|lim|cdot|times|div|pi|leq|geq)\b|\^[{0-9a-z]/);
+  if(!match)return line;
+  const index=match.index||0;
+  const prefix=line.slice(0,index);
+  const formula=line.slice(index).trim();
+  return prefix+(index===0?"\\["+formula+"\\]":"\\("+formula+"\\)");
  }).join("\n");
  let safe=escapeHtml(source);
  safe=safe.replace(/^###\s+(.+)$/gm,"<h4>$1</h4>").replace(/^##\s+(.+)$/gm,"<h3>$1</h3>").replace(/^#\s+(.+)$/gm,"<h2>$1</h2>");
