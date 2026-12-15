@@ -11,26 +11,45 @@ const recentList=$("#recentList");
 let lastQuestion="";
 const endpoint="https://broad-bonus-ca3fgdzrx-ai.artemfilimonov0683.workers.dev/";
 
-// Математическая клавиатура: дроби вставляются в формате LaTeX, степени — как верхний индекс.
+// MathLive: настоящий визуальный редактор формул (не текстовый LaTeX).
 const taskField=$("#taskText");
-document.querySelectorAll("[data-math]").forEach(symbolButton=>{
+const mathField=$("#mathInput");
+document.querySelectorAll("[data-math-latex]").forEach(symbolButton=>{
  symbolButton.addEventListener("click",()=>{
-  const value=symbolButton.dataset.math||"";
-  const start=taskField.selectionStart??taskField.value.length;
-  const end=taskField.selectionEnd??start;
-  taskField.setRangeText(value,start,end,"end");
-  const cursorOffset=Number(symbolButton.dataset.cursor);
-  const selectLength=Number(symbolButton.dataset.selectLength);
-  if(Number.isFinite(selectLength)&&selectLength>0){
-   taskField.setSelectionRange(start+cursorOffset,start+cursorOffset+selectLength);
-  }else if(Number.isFinite(cursorOffset)){
-   const cursor=start+cursorOffset;
-   taskField.setSelectionRange(cursor,cursor);
-  }
-  taskField.focus();
-  taskField.dispatchEvent(new Event("input",{bubbles:true}));
+  if(!mathField)return;
+  mathField.focus();
+  mathField.insert(symbolButton.dataset.mathLatex||"",{selectionMode:"placeholder",focus:true});
  });
 });
+function getQuestion(){
+ const text=taskField.value.trim();
+ const formula=mathField?.getValue("latex")?.trim()||"";
+ return [text,formula?("Математическое выражение: \\("+formula+"\\) "):""].filter(Boolean).join("\\n\\n");
+}
+function escapeHtml(value){
+ return String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+}
+function renderAnswer(value){
+ let source=String(value||"").replace(/\\r\\n?/g,"\\n");
+ // Если модель выдала LaTeX без delimiters отдельной строкой, превращаем его в отображаемую формулу.
+ source=source.split("\\n").map(line=>{
+  const trimmed=line.trim();
+  if(trimmed && /\\\\(frac|dfrac|tfrac|sqrt|sum|int|lim|cdot|times|div|pi|leq|geq)|\\\\begin\\{|\\^[{0-9a-z]/.test(trimmed) && !/\\\\\\(|\\\\\\[|\\$/.test(trimmed)){
+   return "\\\\["+trimmed+"\\\\]";
+  }
+  return line;
+ }).join("\\n");
+ let safe=escapeHtml(source);
+ safe=safe.replace(/^###\\s+(.+)$/gm,"<h4>$1</h4>").replace(/^##\\s+(.+)$/gm,"<h3>$1</h3>").replace(/^#\\s+(.+)$/gm,"<h2>$1</h2>");
+ safe=safe.replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>").replace(/\\*(.+?)\\*/g,"<em>$1</em>");
+ safe=safe.replace(/^[-*]\\s+(.+)$/gm,"<span class=\"answer-list-item\">• $1</span>");
+ reply.innerHTML=safe.replace(/\\n/g,"<br>");
+ reply.classList.remove("error");
+ if(window.MathJax?.typesetPromise){
+  window.MathJax.typesetClear?.([reply]);
+  window.MathJax.typesetPromise([reply]).catch(err=>console.warn("MathJax:",err));
+ }
+}
 let selectedPhoto=null;
 
 function showPhoto(file){
@@ -110,7 +129,7 @@ document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click"
  const field=$("#taskText");field.value=(field.value.trim()?field.value.trim()+"\n\n":"")+b.dataset.prompt;field.focus();
 }));
 $("#copyAnswer").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(reply.textContent);$("#copyAnswer").textContent="Скопировано ✓";setTimeout(()=>$("#copyAnswer").textContent="Копировать ответ",1600)}
+ try{await navigator.clipboard.writeText(reply.innerText);$("#copyAnswer").textContent="Скопировано ✓";setTimeout(()=>$("#copyAnswer").textContent="Копировать ответ",1600)}
  catch{$("#copyAnswer").textContent="Не удалось скопировать"}
 });
 $("#explainAgain").addEventListener("click",()=>{
@@ -120,7 +139,7 @@ $("#explainAgain").addEventListener("click",()=>{
 $("#clearRecent").addEventListener("click",()=>{try{localStorage.removeItem("gdzrx_recent")}catch{}renderRecent()});
 renderRecent();
 button.addEventListener("click",async()=>{
- const question=$("#taskText").value.trim();
+ const question=getQuestion();
  if(!question&&!selectedPhoto){
   reply.classList.remove("hidden","error");
   reply.textContent="Добавь фотографию или напиши условие задания — и я начну разбор.";
@@ -151,7 +170,7 @@ button.addEventListener("click",async()=>{
    }
    throw new Error(details);
   }
-  reply.textContent=data.answer||"ИИ не вернул ответ. Попробуй ещё раз.";
+  renderAnswer(data.answer||"ИИ не вернул ответ. Попробуй ещё раз.");
   replyActions.classList.remove("hidden");
  }catch(error){
   console.error("GdzRX assistant:",error);
