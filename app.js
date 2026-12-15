@@ -37,7 +37,7 @@ function renderAnswer(value){
   if(/\\\(|\\\[|\$/.test(line))return line;
   const match=line.match(/\\(?:frac|dfrac|tfrac|sqrt|sum|int|lim|cdot|times|div|pi|leq|geq)\b|\^[{0-9a-z]/);
   if(!match)return line;
-  const index=match.index||0;
+  const index=(match[0].startsWith("^")?Math.max(0,(match.index||0)-1):(match.index||0));
   const prefix=line.slice(0,index);
   const formula=line.slice(index).trim();
   return prefix+(index===0?"\\["+formula+"\\]":"\\("+formula+"\\)");
