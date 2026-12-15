@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
   <link rel="apple-touch-icon" href="favicon.svg?v=1">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body class="assistant-page">
   <header class="topbar">
@@ -49,12 +49,7 @@
 
         <div class="or-divider"><span>ИЛИ НАПИШИ ЗАДАНИЕ</span></div>
         <label class="prompt-label" for="taskText">Текст задания</label>
-        <textarea id="taskText" placeholder="Например: Реши уравнение 2x + 6 = 14 и объясни решение…"></textarea>
-        <div class="formula-editor">
-          <label class="prompt-label" for="mathInput">Математическая запись <span class="formula-hint">Дроби, степени, корни и выражения</span></label>
-          <math-field id="mathInput" virtual-keyboard-mode="onfocus" smart-mode smart-fence placeholder="Нажми на дробь или степень и введи выражение"></math-field>
-          <small>Формула будет отправлена помощнику вместе с текстом задания.</small>
-        </div>
+        <math-field id="taskText" class="task-mathfield" virtual-keyboard-mode="onfocus" smart-mode smart-fence placeholder="\text{Напиши задание здесь. Можно вставлять дроби, степени и формулы…}"></math-field>
         <div class="math-toolbar" role="group" aria-label="Математические символы">
           <span class="math-toolbar-label">МАТЕМАТИЧЕСКИЕ ЗНАКИ</span>
           <div class="math-toolbar-buttons">
@@ -74,7 +69,7 @@
             <button type="button" data-math-latex="\\leq" aria-label="Меньше или равно">≤</button>
             <button type="button" data-math-latex="\\geq" aria-label="Больше или равно">≥</button>
           </div>
-          <small>Нажми на знак — он вставится в текст задания.</small>
+          <small>Нажми на знак — он вставится в это же окно задания.</small>
         </div>
         <div class="submit-row"><span class="privacy-note"><span>🔒</span> Ключ API защищён на сервере</span><button id="askAssistant" type="button">Решить задание <span>→</span></button></div>
         <div id="aiReply" class="ai-reply hidden" aria-live="polite"></div>
@@ -127,6 +122,6 @@
   <script defer src="https://unpkg.com/mathlive"></script>
   <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"],["$$","$$"]]},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-  <script defer src="app.js?v=8"></script>
+  <script defer src="app.js?v=9"></script>
 </body>
 </html>
