@@ -20,7 +20,10 @@ document.querySelectorAll("[data-math]").forEach(symbolButton=>{
   const end=taskField.selectionEnd??start;
   taskField.setRangeText(value,start,end,"end");
   const cursorOffset=Number(symbolButton.dataset.cursor);
-  if(Number.isFinite(cursorOffset)){
+  const selectLength=Number(symbolButton.dataset.selectLength);
+  if(Number.isFinite(selectLength)&&selectLength>0){
+   taskField.setSelectionRange(start+cursorOffset,start+cursorOffset+selectLength);
+  }else if(Number.isFinite(cursorOffset)){
    const cursor=start+cursorOffset;
    taskField.setSelectionRange(cursor,cursor);
   }
