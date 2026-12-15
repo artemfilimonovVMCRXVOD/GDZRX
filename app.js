@@ -11,20 +11,21 @@ const recentList=$("#recentList");
 let lastQuestion="";
 const endpoint="https://broad-bonus-ca3fgdzrx-ai.artemfilimonov0683.workers.dev/";
 
-// MathLive: настоящий визуальный редактор формул (не текстовый LaTeX).
+// Одно общее поле MathLive: обычный текст и формулы в одном месте.
 const taskField=$("#taskText");
-const mathField=$("#mathInput");
+const mathField=taskField;
 document.querySelectorAll("[data-math-latex]").forEach(symbolButton=>{
  symbolButton.addEventListener("click",()=>{
-  if(!mathField)return;
   mathField.focus();
   mathField.insert(symbolButton.dataset.mathLatex||"",{selectionMode:"placeholder",focus:true});
  });
 });
 function getQuestion(){
- const text=taskField.value.trim();
- const formula=mathField?.value?.trim()||"";
- return [text,formula?("Математическое выражение: \\("+formula+"\\) "):""].filter(Boolean).join("\n\n");
+ const latex=taskField.getValue("latex").trim();
+ return latex ? "Условие задания: \\("+latex+"\\)" : "";
+}
+function textAsLatex(value){
+ return "\\text{"+String(value).replace(/[\\{}%$&#_]/g,"\\$&").replace(/\s*\n\s*/g," ")+"}";
 }
 function escapeHtml(value){
  return String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
@@ -32,7 +33,6 @@ function escapeHtml(value){
 function renderAnswer(value){
  let source=String(value||"").replace(/\r\n?/g,"\n");
  source=source.replace(/\x60{3}(?:latex|tex|math)\s*([\s\S]*?)\x60{3}/gi,(_,formula)=>"\\["+formula.trim()+"\\]");
- // Формулы без скобок автоматически выделяются; поясняющий текст остаётся обычным.
  source=source.split("\n").map(line=>{
   if(/\\\(|\\\[|\$/.test(line))return line;
   const match=line.match(/\\(?:frac|dfrac|tfrac|sqrt|sum|int|lim|cdot|times|div|pi|leq|geq)\b|\^[{0-9a-z]/);
@@ -118,7 +118,7 @@ function renderRecent(){
  recentList.innerHTML="";
  items.forEach(item=>{
   const b=document.createElement("button");b.type="button";b.className="recent-item";b.textContent=item;
-  b.addEventListener("click",()=>{$("#taskText").value=item;$("#taskText").focus();});
+  b.addEventListener("click",()=>{taskField.setValue(item);taskField.focus();});
   recentList.appendChild(b);
  });
 }
@@ -129,7 +129,7 @@ function saveRecent(question){
  renderRecent();
 }
 document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{
- const field=$("#taskText");field.value=(field.value.trim()?field.value.trim()+"\n\n":"")+b.dataset.prompt;field.focus();
+ const field=$("#taskText");field.insert(textAsLatex(b.dataset.prompt),{mode:"latex",selectionMode:"after",focus:true});
 }));
 $("#copyAnswer").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(reply.innerText);$("#copyAnswer").textContent="Скопировано ✓";setTimeout(()=>$("#copyAnswer").textContent="Копировать ответ",1600)}
@@ -149,7 +149,7 @@ button.addEventListener("click",async()=>{
   $("#taskText").focus();return;
  }
  lastQuestion=question;
- saveRecent(question || "Задание по фотографии");
+ saveRecent(taskField.getValue("latex").trim() || question || "Задание по фотографии");
  replyActions.classList.add("hidden");
  button.disabled=true;
  button.textContent="Решаю…";
