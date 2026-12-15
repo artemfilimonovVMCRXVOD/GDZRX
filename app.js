@@ -23,8 +23,8 @@ document.querySelectorAll("[data-math-latex]").forEach(symbolButton=>{
 });
 function getQuestion(){
  const text=taskField.value.trim();
- const formula=mathField?.getValue("latex")?.trim()||"";
- return [text,formula?("Математическое выражение: \\("+formula+"\\) "):""].filter(Boolean).join("\\n\\n");
+ const formula=mathField?.value?.trim()||"";
+ return [text,formula?("Математическое выражение: \\("+formula+"\\) "):""].filter(Boolean).join("\n\n");
 }
 function escapeHtml(value){
  return String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
@@ -133,7 +133,7 @@ $("#copyAnswer").addEventListener("click",async()=>{
  catch{$("#copyAnswer").textContent="Не удалось скопировать"}
 });
 $("#explainAgain").addEventListener("click",()=>{
- $("#taskText").value="Объясни предыдущий ответ ещё проще, подробно по каждому шагу.\n\nПредыдущее задание: "+lastQuestion+"\n\nПредыдущий ответ: "+reply.textContent;
+ $("#taskText").value="Объясни предыдущий ответ ещё проще, подробно по каждому шагу.\n\nПредыдущее задание: "+lastQuestion+"\n\nПредыдущий ответ: "+reply.innerText;
  $("#taskText").focus();
 });
 $("#clearRecent").addEventListener("click",()=>{try{localStorage.removeItem("gdzrx_recent")}catch{}renderRecent()});
