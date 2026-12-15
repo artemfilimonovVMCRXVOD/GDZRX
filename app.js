@@ -136,7 +136,7 @@ $("#copyAnswer").addEventListener("click",async()=>{
  catch{$("#copyAnswer").textContent="Не удалось скопировать"}
 });
 $("#explainAgain").addEventListener("click",()=>{
- $("#taskText").value="Объясни предыдущий ответ ещё проще, подробно по каждому шагу.\n\nПредыдущее задание: "+lastQuestion+"\n\nПредыдущий ответ: "+reply.innerText;
+ $("#taskText").setValue(textAsLatex("Объясни предыдущий ответ ещё проще, подробно по каждому шагу. Предыдущее задание: "+lastQuestion+" Предыдущий ответ: "+reply.innerText));
  $("#taskText").focus();
 });
 $("#clearRecent").addEventListener("click",()=>{try{localStorage.removeItem("gdzrx_recent")}catch{}renderRecent()});
