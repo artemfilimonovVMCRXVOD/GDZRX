@@ -11,7 +11,7 @@ const recentList=$("#recentList");
 let lastQuestion="";
 const endpoint="https://broad-bonus-ca3fgdzrx-ai.artemfilimonov0683.workers.dev/";
 
-// Панель математических символов: вставляем знак в позицию курсора.
+// Математическая клавиатура: дроби вставляются в формате LaTeX, степени — как верхний индекс.
 const taskField=$("#taskText");
 document.querySelectorAll("[data-math]").forEach(symbolButton=>{
  symbolButton.addEventListener("click",()=>{
