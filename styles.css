@@ -539,3 +539,24 @@ footer{backdrop-filter:blur(20px)}
 }
 .fraction-key-top,.fraction-key-bottom{display:block;height:11px;line-height:11px}
 .fraction-key-line{display:block;width:19px;height:1.5px;background:currentColor;border-radius:2px}
+
+
+/* Полноценный визуальный редактор формул MathLive */
+.formula-editor{margin-top:16px;display:grid;gap:8px}
+.formula-editor .prompt-label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.formula-hint,.formula-editor>small{font-size:10px;font-weight:500;color:#c0bedb}
+#mathInput{
+ display:block;width:100%;min-height:62px;padding:14px 15px;
+ border:1px solid rgba(226,216,255,.25);border-radius:14px;
+ background:rgba(13,17,45,.78);color:#fff;font-size:23px;
+ --caret-color:#ffd18a;--selection-background-color:rgba(193,174,255,.35);
+ --contains-highlight-background-color:rgba(255,201,119,.15);
+}
+#mathInput:focus-within{border-color:#c3b5ff;box-shadow:0 0 0 4px rgba(174,151,255,.15)}
+#mathInput::part(virtual-keyboard-toggle){display:none}
+.ai-reply{line-height:1.75;overflow-wrap:anywhere}
+.ai-reply h2,.ai-reply h3,.ai-reply h4{color:#ffd18a;margin:16px 0 7px;line-height:1.35}
+.ai-reply .answer-list-item{display:block;padding-left:8px}
+.ai-reply mjx-container{color:#fff!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.ai-reply mjx-container[display="true"]{margin:12px 0!important;padding:8px 0}
+@media(max-width:600px){#mathInput{font-size:20px;min-height:58px}.formula-editor .prompt-label{align-items:flex-start;flex-direction:column;gap:3px}}
