@@ -11,11 +11,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
   <link rel="apple-touch-icon" href="favicon.svg?v=1">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body class="assistant-page">
   <header class="topbar">
     <a class="brand" href="#" aria-label="GdzRX — главная"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a>
+    <form class="visitor-nick" id="visitorNickForm"><label for="visitorNick">Твой ник</label><input id="visitorNick" maxlength="24" autocomplete="nickname" placeholder="Например, Alex"><button type="submit">Сохранить</button><small>Ник будет виден владельцу сайта.</small></form>
     <nav class="topnav"><a href="#assistant">Умный помощник</a><a href="#videos">Видеоуроки</a><a href="#book-squishy">Учебный сквиш</a></nav>
     <a class="top-cta" href="#assistant">Решить задание <span>↗</span></a>
   </header>
@@ -118,10 +119,11 @@
     <a class="book-source" href="https://media.prosv.ru/content/item/16443/" target="_blank" rel="noopener">Учебник 2026 · Просвещение ↗</a>
   </section>
 
-  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a><span>Твой AI-помощник в учёбе.</span><span>© 2026 GdzRX</span></footer>
+  <footer><a class="admin-link" href="admin.html">Администратор</a><a class="brand" href="#"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a><span>Твой AI-помощник в учёбе.</span><span>© 2026 GdzRX</span></footer>
   <script defer src="https://unpkg.com/mathlive"></script>
   <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"],["$$","$$"]]},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <script defer src="app.js?v=9"></script>
+  <script defer src="visitor.js?v=1"></script>
 </body>
 </html>
