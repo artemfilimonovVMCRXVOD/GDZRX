@@ -50,24 +50,29 @@
         <div class="or-divider"><span>ИЛИ НАПИШИ ЗАДАНИЕ</span></div>
         <label class="prompt-label" for="taskText">Текст задания</label>
         <textarea id="taskText" placeholder="Например: Реши уравнение 2x + 6 = 14 и объясни решение…"></textarea>
+        <div class="formula-editor">
+          <label class="prompt-label" for="mathInput">Математическая запись <span class="formula-hint">Дроби, степени, корни и выражения</span></label>
+          <math-field id="mathInput" virtual-keyboard-mode="onfocus" smart-mode smart-fence placeholder="Нажми на дробь или степень и введи выражение"></math-field>
+          <small>Формула будет отправлена помощнику вместе с текстом задания.</small>
+        </div>
         <div class="math-toolbar" role="group" aria-label="Математические символы">
           <span class="math-toolbar-label">МАТЕМАТИЧЕСКИЕ ЗНАКИ</span>
           <div class="math-toolbar-buttons">
-            <button type="button" data-math="×" aria-label="Умножение">×</button>
-            <button type="button" data-math="÷" aria-label="Деление">÷</button>
-            <button type="button" data-math="+" aria-label="Плюс">+</button>
-            <button type="button" data-math="−" aria-label="Минус">−</button>
-            <button type="button" data-math="=" aria-label="Равно">=</button>
-            <button type="button" data-math="√()" data-cursor="2" aria-label="Корень квадратный">√</button>
-            <button type="button" class="fraction-key" data-math="□&#10;────&#10;□" data-cursor="0" data-select-length="1" aria-label="Дробь: числитель над знаменателем"><span class="fraction-key-top">a</span><span class="fraction-key-line"></span><span class="fraction-key-bottom">b</span></button>
-            <button type="button" data-math="²" aria-label="Квадрат числа">x²</button>
-            <button type="button" data-math="³" aria-label="Куб числа">x³</button>
-            <button type="button" data-math="ⁿ" aria-label="Степень n">xⁿ</button>
-            <button type="button" data-math="π" aria-label="Пи">π</button>
-            <button type="button" data-math="()" data-cursor="1" aria-label="Скобки">( )</button>
-            <button type="button" data-math="%" aria-label="Процент">%</button>
-            <button type="button" data-math="≤" aria-label="Меньше или равно">≤</button>
-            <button type="button" data-math="≥" aria-label="Больше или равно">≥</button>
+            <button type="button" data-math-latex="\\times" aria-label="Умножение">×</button>
+            <button type="button" data-math-latex="\\div" aria-label="Деление">÷</button>
+            <button type="button" data-math-latex="+" aria-label="Плюс">+</button>
+            <button type="button" data-math-latex="-" aria-label="Минус">−</button>
+            <button type="button" data-math-latex="=" aria-label="Равно">=</button>
+            <button type="button" data-math-latex="\\sqrt{#0}" aria-label="Корень квадратный">√</button>
+            <button type="button" class="fraction-key" data-math-latex="\\frac{#0}{#0}" aria-label="Дробь: числитель над знаменателем"><span class="fraction-key-top">a</span><span class="fraction-key-line"></span><span class="fraction-key-bottom">b</span></button>
+            <button type="button" data-math-latex="^{2}" aria-label="Квадрат числа">x²</button>
+            <button type="button" data-math-latex="^{3}" aria-label="Куб числа">x³</button>
+            <button type="button" data-math-latex="^{#0}" aria-label="Степень n">xⁿ</button>
+            <button type="button" data-math-latex="\\pi" aria-label="Пи">π</button>
+            <button type="button" data-math-latex="\\left(#0\\right)" aria-label="Скобки">( )</button>
+            <button type="button" data-math-latex="\\%" aria-label="Процент">%</button>
+            <button type="button" data-math-latex="\\leq" aria-label="Меньше или равно">≤</button>
+            <button type="button" data-math-latex="\\geq" aria-label="Больше или равно">≥</button>
           </div>
           <small>Нажми на знак — он вставится в текст задания.</small>
         </div>
@@ -119,6 +124,9 @@
   </section>
 
   <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>Gdz<span class="orange">RX</span></span></a><span>Твой AI-помощник в учёбе.</span><span>© 2026 GdzRX</span></footer>
-  <script src="app.js?v=7"></script>
+  <script defer src="https://unpkg.com/mathlive"></script>
+  <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"],["$","$"]]},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script defer src="app.js?v=8"></script>
 </body>
 </html>
