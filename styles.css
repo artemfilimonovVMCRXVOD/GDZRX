@@ -513,3 +513,19 @@ footer{backdrop-filter:blur(20px)}
 .video-card .play-icon{transition:transform .2s ease,background .2s ease}
 .video-card:hover .play-icon{transform:scale(1.12);background:#ffffff35}
 .video-disclaimer{line-height:1.7}
+
+
+/* Математическая клавиатура под полем задания */
+.math-toolbar{margin-top:11px;padding:12px 13px;border:1px solid rgba(226,216,255,.17);border-radius:14px;background:rgba(13,17,45,.34)}
+.math-toolbar-label{display:block;margin-bottom:9px;color:#c9c4e7;font-size:8px;font-weight:800;letter-spacing:1.35px}
+.math-toolbar-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.math-toolbar-buttons button{
+ min-width:38px;height:36px;padding:0 11px;border:1px solid rgba(226,216,255,.22);
+ border-radius:9px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(174,151,255,.10));
+ color:#fff;font:700 15px "DM Sans",sans-serif;cursor:pointer;
+ transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease
+}
+.math-toolbar-buttons button:hover{transform:translateY(-2px);background:rgba(255,201,119,.18);border-color:rgba(255,201,119,.55);box-shadow:0 5px 15px rgba(0,0,0,.14)}
+.math-toolbar-buttons button:active{transform:scale(.95)}
+.math-toolbar>small{display:block;margin-top:9px;color:#aaa7ca;font-size:9px;line-height:1.5}
+@media(max-width:600px){.math-toolbar{padding:10px}.math-toolbar-buttons{gap:6px}.math-toolbar-buttons button{min-width:36px;height:35px;padding:0 9px}}
