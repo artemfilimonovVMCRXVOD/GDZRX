@@ -206,7 +206,7 @@ function showSquishReward(){
 function countSquishPress(){
  if(squishRewardShown||squishRewardClicks>=25)return;
  squishRewardClicks++;
- if(squishRewardCount)squishRewardCount.textContent=String(squishRewardClicks);
+ if(squishRewardCount)squishRewardCount.textContent=String(squishRewardClicks);\n const bar=document.querySelector(".squish-reward-track span");\n if(bar)bar.style.width=(squishRewardClicks/25*100)+"%";
  if(squishRewardProgress)squishRewardProgress.setAttribute("aria-label","Нажатий: "+squishRewardClicks+" из 25");
  if(squishRewardClicks===25)showSquishReward();
 }
