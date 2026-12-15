@@ -576,3 +576,16 @@ footer{backdrop-filter:blur(20px)}
 #taskText.task-mathfield::part(virtual-keyboard-toggle),
 #taskText.task-mathfield::part(menu-toggle){display:none}
 @media(max-width:600px){#taskText.task-mathfield{min-height:135px;font-size:14px}}
+
+
+/* Ник посетителя и ссылка на закрытую панель */
+.visitor-nick{display:flex;align-items:center;gap:6px;position:relative}
+.visitor-nick label{font-size:10px;color:#d0cde7;white-space:nowrap}
+.visitor-nick input{width:112px;min-width:0;padding:8px 10px;border:1px solid rgba(226,216,255,.22);border-radius:9px;background:rgba(13,17,45,.55);color:#fff;font:11px "DM Sans",sans-serif}
+.visitor-nick input::placeholder{color:#aaa7ca}
+.visitor-nick button{padding:8px 10px;border:1px solid rgba(255,201,119,.35);border-radius:9px;background:rgba(255,201,119,.14);color:#ffe0ad;font:700 10px "DM Sans",sans-serif;cursor:pointer}
+.visitor-nick small{position:absolute;top:100%;left:0;margin-top:3px;color:#aaa7ca;font-size:8px;white-space:nowrap}
+.admin-link{color:#aaa7ca;font-size:9px;text-decoration:none;opacity:.72}
+.admin-link:hover{color:#ffd18a;opacity:1}
+@media(max-width:900px){.topbar{flex-wrap:wrap;gap:12px}.visitor-nick{order:3;width:100%;justify-content:center}.visitor-nick small{position:static;margin-left:4px}.topnav{order:2}.top-cta{order:4}}
+@media(max-width:600px){.visitor-nick input{width:min(34vw,130px)}.visitor-nick small{font-size:7px;white-space:normal;max-width:90px}}
