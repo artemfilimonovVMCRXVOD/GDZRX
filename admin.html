@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#171b38">
+<title>GdzRX — Панель администратора</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:32px 18px;color:#fbfaff;font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 75% 15%,rgba(81,64,168,.8),transparent 44%),radial-gradient(ellipse at 8% 78%,rgba(176,82,120,.35),transparent 40%),linear-gradient(125deg,#171b38,#22224c 60%,#191d3e)}.wrap{width:min(100%,1000px);margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}.brand{font-weight:800;font-size:22px;color:white;text-decoration:none}.brand span{color:#ffc977}.muted{color:#c0bedb;font-size:13px}.panel,.login{padding:24px;border:1px solid rgba(226,216,255,.2);border-radius:20px;background:linear-gradient(145deg,rgba(63,59,112,.82),rgba(27,32,70,.92));box-shadow:0 24px 70px #08091e55}.login{max-width:420px;margin:9vh auto}.login h1{margin-top:0}.field{width:100%;padding:13px 14px;margin:10px 0;border:1px solid #ffffff30;border-radius:11px;background:#0d112dcc;color:#fff;font:inherit}.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(105deg,#ffd18a,#ffad86,#c4b5ff);color:#282044;font-weight:800;cursor:pointer}.btn:disabled{opacity:.6;cursor:wait}.error{color:#ffbaba;font-size:13px;min-height:20px}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{padding:17px;border:1px solid #ffffff20;border-radius:15px;background:#0d112d70}.stat small{display:block;color:#c0bedb;font-size:11px}.stat b{display:block;margin-top:7px;font-size:27px}.table-wrap{overflow:auto;margin-top:15px;border:1px solid #ffffff20;border-radius:13px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #ffffff18;font-size:12px}th{color:#ffd18a;background:#ffffff09}td{color:#f4f0ff}tr:last-child td{border-bottom:0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.toolbar h2{margin:0}.logout{background:#ffffff12;border:1px solid #ffffff2b;color:#fff;border-radius:10px;padding:9px 13px;cursor:pointer}.notice{font-size:11px;color:#aaa7ca;margin-top:16px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}.head{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body><main class="wrap">
+<div class="head"><a class="brand" href="index.html">Gdz<span>RX</span> · Админ-панель</a><a class="muted" href="index.html">← На сайт</a></div>
+<section id="loginBox" class="login"><h1>Вход администратора</h1><p class="muted">Эта страница защищена паролем.</p><form id="loginForm"><input class="field" id="password" type="password" autocomplete="current-password" placeholder="Пароль администратора" required><button class="btn" id="loginButton" type="submit">Войти</button></form><div class="error" id="loginError"></div></section>
+<section id="dashboard" class="panel hidden"><div class="toolbar"><div><h1 style="margin:0">Статистика сайта</h1><p class="muted">Посещения и посетители GdzRX</p></div><div><button class="logout" id="refresh">Обновить</button> <button class="logout" id="logout">Выйти</button></div></div>
+<div class="stats"><div class="stat"><small>Всего посещений</small><b id="totalVisits">—</b></div><div class="stat"><small>Уникальных посетителей</small><b id="uniqueVisitors">—</b></div><div class="stat"><small>Сегодня</small><b id="todayVisits">—</b></div><div class="stat"><small>За 7 дней</small><b id="weekVisits">—</b></div></div>
+<div class="toolbar"><h2>Последние посетители</h2><span class="muted" id="updatedAt"></span></div>
+<div class="table-wrap"><table><thead><tr><th>Посетитель</th><th>Посещений</th><th>Последнее посещение</th><th>Страница</th></tr></thead><tbody id="visitorRows"><tr><td colspan="4">Загрузка…</td></tr></tbody></table></div>
+<p class="notice">Показываются только добровольно указанные никнеймы. Остальные посетители отображаются анонимно. IP-адреса и отпечатки устройств не собираются.</p></section>
+</main>
+<script>
+(() => {
+"use strict";
+const API="https://broad-bonus-ca3fgdzrx-ai.artemfilimonov0683.workers.dev/";
+const $=id=>document.getElementById(id);
+let token=sessionStorage.getItem("gdzrx_admin_token")||"";
+function showDashboard(){ $("loginBox").classList.add("hidden");$("dashboard").classList.remove("hidden");loadStats(); }
+function showLogin(){ $("dashboard").classList.add("hidden");$("loginBox").classList.remove("hidden"); }
+async function request(action,extra={}){const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify({action,...extra})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Ошибка запроса");return data;}
+function formatDate(value){if(!value)return "—";const d=new Date(value.endsWith("Z")?value:value.replace(" ","T")+"Z");return Number.isNaN(d.getTime())?value:d.toLocaleString("ru-RU");}
+async function loadStats(){try{const data=await request("admin_stats");const s=data.stats||{};$("totalVisits").textContent=s.totalVisits??0;$("uniqueVisitors").textContent=s.uniqueVisitors??0;$("todayVisits").textContent=s.todayVisits??0;$("weekVisits").textContent=s.last7Days??0;const rows=Array.isArray(data.visitors)?data.visitors:[];$("visitorRows").innerHTML="";if(!rows.length){$("visitorRows").innerHTML='<tr><td colspan="4">Пока посещений нет.</td></tr>';}rows.forEach(item=>{const tr=document.createElement("tr");[item.nickname||"Анонимный посетитель",item.visits??1,formatDate(item.visited_at),item.page||"/"].forEach(value=>{const td=document.createElement("td");td.textContent=String(value);tr.appendChild(td);});$("visitorRows").appendChild(tr);});$("updatedAt").textContent="Обновлено: "+new Date().toLocaleTimeString("ru-RU");}catch(error){if(/сесс|токен|авториз/i.test(error.message)){token="";sessionStorage.removeItem("gdzrx_admin_token");showLogin();}else alert("Не удалось загрузить статистику: "+error.message);}}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("loginButton");btn.disabled=true;btn.textContent="Проверка…";$("loginError").textContent="";try{const data=await request("admin_login",{password:$("password").value});token=data.token;if(!token)throw new Error("Сервер не вернул токен входа.");sessionStorage.setItem("gdzrx_admin_token",token);$("password").value="";showDashboard();}catch(error){$("loginError").textContent=error.message;}finally{btn.disabled=false;btn.textContent="Войти";}});
+$("logout").addEventListener("click",()=>{token="";sessionStorage.removeItem("gdzrx_admin_token");showLogin();});
+$("refresh").addEventListener("click",loadStats);
+if(token)showDashboard();else showLogin();
+})();
+</script></body></html>
