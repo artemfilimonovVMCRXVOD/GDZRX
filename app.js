@@ -25,15 +25,19 @@ function getQuestion(){
  return latex ? "Условие задания: \\("+latex+"\\)" : "";
 }
 function textAsLatex(value){
- return "\\text{"+String(value).replace(/[\\{}%$&#_]/g,"\\$&").replace(/\s*\n\s*/g," ")+"}";
+ return "\\text{"+String(value).replace(/[\\{}%$&#_]/g,"\\$&").replace(/\s*
+\s*/g," ")+"}";
 }
 function escapeHtml(value){
  return String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 }
 function renderAnswer(value){
- let source=String(value||"").replace(/\r\n?/g,"\n");
+ let source=String(value||"").replace(/\r
+?/g,"
+");
  source=source.replace(/\x60{3}(?:latex|tex|math)\s*([\s\S]*?)\x60{3}/gi,(_,formula)=>"\\["+formula.trim()+"\\]");
- source=source.split("\n").map(line=>{
+ source=source.split("
+").map(line=>{
   if(/\\\(|\\\[|\$/.test(line))return line;
   const match=line.match(/\\(?:frac|dfrac|tfrac|sqrt|sum|int|lim|cdot|times|div|pi|leq|geq)\b|\^[{0-9a-z]/);
   if(!match)return line;
@@ -41,12 +45,14 @@ function renderAnswer(value){
   const prefix=line.slice(0,index);
   const formula=line.slice(index).trim();
   return prefix+(index===0?"\\["+formula+"\\]":"\\("+formula+"\\)");
- }).join("\n");
+ }).join("
+");
  let safe=escapeHtml(source);
  safe=safe.replace(/^###\s+(.+)$/gm,"<h4>$1</h4>").replace(/^##\s+(.+)$/gm,"<h3>$1</h3>").replace(/^#\s+(.+)$/gm,"<h2>$1</h2>");
  safe=safe.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>");
  safe=safe.replace(/^[-*]\s+(.+)$/gm,"<span class=\"answer-list-item\">• $1</span>");
- reply.innerHTML=safe.replace(/\n/g,"<br>");
+ reply.innerHTML=safe.replace(/
+/g,"<br>");
  reply.classList.remove("error");
  if(window.MathJax?.typesetPromise){
   window.MathJax.typesetClear?.([reply]);
@@ -206,7 +212,9 @@ function showSquishReward(){
 function countSquishPress(){
  if(squishRewardShown||squishRewardClicks>=25)return;
  squishRewardClicks++;
- if(squishRewardCount)squishRewardCount.textContent=String(squishRewardClicks);\n const bar=document.querySelector(".squish-reward-track span");\n if(bar)bar.style.width=(squishRewardClicks/25*100)+"%";
+ if(squishRewardCount)squishRewardCount.textContent=String(squishRewardClicks);
+ const bar=document.querySelector(".squish-reward-track span");
+ if(bar)bar.style.width=(squishRewardClicks/25*100)+"%";
  if(squishRewardProgress)squishRewardProgress.setAttribute("aria-label","Нажатий: "+squishRewardClicks+" из 25");
  if(squishRewardClicks===25)showSquishReward();
 }
@@ -242,7 +250,8 @@ if(bookSquishy){
   bookSquishy.setAttribute("aria-pressed","false");
   releaseTimer=setTimeout(()=>bookSquishy.classList.remove("is-releasing"),950);
  };
- bookSquishy.addEventListener("pointerdown",pressBook);\n bookSquishy.addEventListener("click",countSquishPress);
+ bookSquishy.addEventListener("pointerdown",pressBook);
+ bookSquishy.addEventListener("click",countSquishPress);
  ["pointerup","pointercancel","lostpointercapture"].forEach(type=>bookSquishy.addEventListener(type,releaseBook));
  bookSquishy.addEventListener("keydown",event=>{
   if(event.code==="Space"||event.code==="Enter"){event.preventDefault();pressBook(event);}
