@@ -10,6 +10,24 @@ const recentBox=$("#recentBox");
 const recentList=$("#recentList");
 let lastQuestion="";
 const endpoint="https://broad-bonus-ca3fgdzrx-ai.artemfilimonov0683.workers.dev/";
+
+// Панель математических символов: вставляем знак в позицию курсора.
+const taskField=$("#taskText");
+document.querySelectorAll("[data-math]").forEach(symbolButton=>{
+ symbolButton.addEventListener("click",()=>{
+  const value=symbolButton.dataset.math||"";
+  const start=taskField.selectionStart??taskField.value.length;
+  const end=taskField.selectionEnd??start;
+  taskField.setRangeText(value,start,end,"end");
+  const cursorOffset=Number(symbolButton.dataset.cursor);
+  if(Number.isFinite(cursorOffset)){
+   const cursor=start+cursorOffset;
+   taskField.setSelectionRange(cursor,cursor);
+  }
+  taskField.focus();
+  taskField.dispatchEvent(new Event("input",{bubbles:true}));
+ });
+});
 let selectedPhoto=null;
 
 function showPhoto(file){
