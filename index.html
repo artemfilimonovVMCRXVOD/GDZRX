@@ -50,6 +50,26 @@
         <div class="or-divider"><span>ИЛИ НАПИШИ ЗАДАНИЕ</span></div>
         <label class="prompt-label" for="taskText">Текст задания</label>
         <textarea id="taskText" placeholder="Например: Реши уравнение 2x + 6 = 14 и объясни решение…"></textarea>
+        <div class="math-toolbar" role="group" aria-label="Математические символы">
+          <span class="math-toolbar-label">МАТЕМАТИЧЕСКИЕ ЗНАКИ</span>
+          <div class="math-toolbar-buttons">
+            <button type="button" data-math="×" aria-label="Умножение">×</button>
+            <button type="button" data-math="÷" aria-label="Деление">÷</button>
+            <button type="button" data-math="+" aria-label="Плюс">+</button>
+            <button type="button" data-math="−" aria-label="Минус">−</button>
+            <button type="button" data-math="=" aria-label="Равно">=</button>
+            <button type="button" data-math="√()" data-cursor="2" aria-label="Корень квадратный">√</button>
+            <button type="button" data-math="(□)/(□)" data-cursor="2" aria-label="Дробь">a/b</button>
+            <button type="button" data-math="^2" aria-label="Квадрат числа">x²</button>
+            <button type="button" data-math="^3" aria-label="Куб числа">x³</button>
+            <button type="button" data-math="π" aria-label="Пи">π</button>
+            <button type="button" data-math="()" data-cursor="1" aria-label="Скобки">( )</button>
+            <button type="button" data-math="%" aria-label="Процент">%</button>
+            <button type="button" data-math="≤" aria-label="Меньше или равно">≤</button>
+            <button type="button" data-math="≥" aria-label="Больше или равно">≥</button>
+          </div>
+          <small>Нажми на знак — он вставится в текст задания.</small>
+        </div>
         <div class="submit-row"><span class="privacy-note"><span>🔒</span> Ключ API защищён на сервере</span><button id="askAssistant" type="button">Решить задание <span>→</span></button></div>
         <div id="aiReply" class="ai-reply hidden" aria-live="polite"></div>
         <div class="reply-actions hidden" id="replyActions">
