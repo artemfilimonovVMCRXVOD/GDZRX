@@ -30,20 +30,20 @@ function escapeHtml(value){
  return String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 }
 function renderAnswer(value){
- let source=String(value||"").replace(/\\r\\n?/g,"\\n");
- // Если модель выдала LaTeX без delimiters отдельной строкой, превращаем его в отображаемую формулу.
- source=source.split("\\n").map(line=>{
+ let source=String(value||"").replace(/\r\n?/g,"\n");
+ // LaTeX-формулы, выданные отдельной строкой без скобок, автоматически форматируются.
+ source=source.split("\n").map(line=>{
   const trimmed=line.trim();
-  if(trimmed && /\\\\(frac|dfrac|tfrac|sqrt|sum|int|lim|cdot|times|div|pi|leq|geq)|\\\\begin\\{|\\^[{0-9a-z]/.test(trimmed) && !/\\\\\\(|\\\\\\[|\\$/.test(trimmed)){
-   return "\\\\["+trimmed+"\\\\]";
+  if(trimmed && /\\(frac|dfrac|tfrac|sqrt|sum|int|lim|cdot|times|div|pi|leq|geq)|\\begin\{|\^[{0-9a-z]/.test(trimmed) && !/\\\(|\\\[|\$/.test(trimmed)){
+   return "\\["+trimmed+"\\]";
   }
   return line;
- }).join("\\n");
+ }).join("\n");
  let safe=escapeHtml(source);
- safe=safe.replace(/^###\\s+(.+)$/gm,"<h4>$1</h4>").replace(/^##\\s+(.+)$/gm,"<h3>$1</h3>").replace(/^#\\s+(.+)$/gm,"<h2>$1</h2>");
- safe=safe.replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>").replace(/\\*(.+?)\\*/g,"<em>$1</em>");
- safe=safe.replace(/^[-*]\\s+(.+)$/gm,"<span class=\"answer-list-item\">• $1</span>");
- reply.innerHTML=safe.replace(/\\n/g,"<br>");
+ safe=safe.replace(/^###\s+(.+)$/gm,"<h4>$1</h4>").replace(/^##\s+(.+)$/gm,"<h3>$1</h3>").replace(/^#\s+(.+)$/gm,"<h2>$1</h2>");
+ safe=safe.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+ safe=safe.replace(/^[-*]\s+(.+)$/gm,"<span class=\"answer-list-item\">• $1</span>");
+ reply.innerHTML=safe.replace(/\n/g,"<br>");
  reply.classList.remove("error");
  if(window.MathJax?.typesetPromise){
   window.MathJax.typesetClear?.([reply]);
