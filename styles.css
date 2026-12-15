@@ -560,3 +560,19 @@ footer{backdrop-filter:blur(20px)}
 .ai-reply mjx-container{color:#fff!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
 .ai-reply mjx-container[display="true"]{margin:12px 0!important;padding:8px 0}
 @media(max-width:600px){#mathInput{font-size:20px;min-height:58px}.formula-editor .prompt-label{align-items:flex-start;flex-direction:column;gap:3px}}
+
+
+/* Одно общее поле задания с поддержкой текста и формул */
+#taskText.task-mathfield{
+ display:block;width:100%;min-height:145px;box-sizing:border-box;
+ padding:14px 15px;border:1px solid rgba(226,216,255,.25);
+ border-radius:13px;background:#0d1320;color:#f4f6fb;
+ font:15px/1.7 "DM Sans",sans-serif;
+ --caret-color:#ffd18a;--selection-background-color:rgba(193,174,255,.35);
+ --contains-highlight-background-color:rgba(255,201,119,.15);
+}
+#taskText.task-mathfield:focus-within{border-color:#c3b5ff;box-shadow:0 0 0 4px rgba(174,151,255,.15)}
+#taskText.task-mathfield::part(content){text-align:left}
+#taskText.task-mathfield::part(virtual-keyboard-toggle),
+#taskText.task-mathfield::part(menu-toggle){display:none}
+@media(max-width:600px){#taskText.task-mathfield{min-height:135px;font-size:14px}}
