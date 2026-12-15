@@ -15,7 +15,8 @@
    .squish-reward-close{position:fixed!important;top:calc(env(safe-area-inset-top) + 14px)!important;right:18px!important;z-index:2147483647!important;width:44px!important;height:44px!important;border:1px solid rgba(255,255,255,.6)!important;border-radius:50%!important;background:rgba(25,28,40,.55)!important;color:white!important;font-size:30px!important;line-height:1!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
   `;
   document.head.appendChild(modalStyle);
-\n  let releaseTimer = null;
+
+  let releaseTimer = null;
   let clicks = 0;
   let rewardShown = false;
   const count = document.getElementById("squishRewardCount");
