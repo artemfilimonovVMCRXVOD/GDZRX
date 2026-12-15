@@ -233,33 +233,5 @@ rewardStyle.textContent=`
 @media(prefers-reduced-motion:reduce){.squish-reward-overlay,.squish-reward-card{animation:none}}
 `;
 document.head.appendChild(rewardStyle);
-const bookSquishy=$("#bookSquishy");
-if(bookSquishy){
- let releaseTimer;
- const pressBook=event=>{
-  clearTimeout(releaseTimer);
-  if(event && event.pointerId!==undefined){try{bookSquishy.setPointerCapture(event.pointerId)}catch(error){}}
-  bookSquishy.classList.remove("is-releasing");
-  bookSquishy.classList.add("is-squishing");
-  bookSquishy.setAttribute("aria-pressed","true");
- };
- const releaseBook=()=>{
-  if(!bookSquishy.classList.contains("is-squishing"))return;
-  bookSquishy.classList.remove("is-squishing");
-  bookSquishy.classList.add("is-releasing");
-  bookSquishy.setAttribute("aria-pressed","false");
-  releaseTimer=setTimeout(()=>bookSquishy.classList.remove("is-releasing"),950);
- };
- bookSquishy.addEventListener("pointerdown",pressBook);
- bookSquishy.addEventListener("click",countSquishPress);
- ["pointerup","pointercancel","lostpointercapture"].forEach(type=>bookSquishy.addEventListener(type,releaseBook));
- bookSquishy.addEventListener("keydown",event=>{
-  if(event.code==="Space"||event.code==="Enter"){event.preventDefault();pressBook(event);}
- });
- bookSquishy.addEventListener("keyup",event=>{
-  if(event.code==="Space"||event.code==="Enter"){event.preventDefault();releaseBook();}
- });
- bookSquishy.addEventListener("blur",releaseBook);
- window.addEventListener("blur",releaseBook);
-}
+
 })();
