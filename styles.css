@@ -604,3 +604,28 @@ footer{backdrop-filter:blur(20px)}
  .input-mode-button{font-size:11px;padding:9px 6px;min-height:46px}
  .task-plain-input{min-height:135px;font-size:16px;line-height:1.55}
 }
+
+
+/* iOS 16 Liquid Glass achievements */
+.squish-achievements{grid-column:1/-1;width:min(100%,900px);justify-self:center;margin:10px auto 8px;padding:clamp(18px,3vw,28px);border:1px solid rgba(255,255,255,.23);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.055) 48%,rgba(153,169,255,.09));box-shadow:0 24px 70px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06);backdrop-filter:blur(32px) saturate(185%);-webkit-backdrop-filter:blur(32px) saturate(185%);position:relative;overflow:hidden}
+.squish-achievements:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.16),transparent 28%,transparent 72%,rgba(255,255,255,.07))}
+.achievements-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.achievements-eyebrow{font-size:9px;font-weight:800;letter-spacing:.2em;color:#d6caff}
+.achievements-heading h3{margin:5px 0 4px;font-size:clamp(23px,3vw,30px);letter-spacing:-.8px;color:#fff}
+.achievements-heading p{margin:0;color:rgba(255,255,255,.67);font-size:12px}
+.total-taps{flex:0 0 auto;min-width:105px;padding:12px 15px;text-align:center;border:1px solid rgba(255,255,255,.25);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 25px rgba(0,0,0,.12)}
+.total-taps strong{display:block;color:#fff;font-size:22px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.total-taps span{display:block;margin-top:2px;color:rgba(255,255,255,.65);font-size:9px}
+.achievement-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.achievement-card{position:relative;min-width:0;display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:start;padding:15px 13px 13px;border:1px solid rgba(255,255,255,.17);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 28px rgba(0,0,0,.10);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);transition:transform .28s ease,border-color .28s ease,background .28s ease}
+.achievement-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.08));color:#ffe0a6;font-size:22px;text-shadow:0 0 16px rgba(255,205,130,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.achievement-copy{min-width:0}.achievement-tier{font-size:8px;letter-spacing:.15em;font-weight:800;color:rgba(255,255,255,.52)}.achievement-copy h4{margin:4px 0;font-size:14px;color:#fff;letter-spacing:-.2px}.achievement-copy p{margin:0 0 12px;color:rgba(255,255,255,.62);font-size:10px;line-height:1.45}
+.achievement-progress{height:5px;border-radius:20px;background:rgba(255,255,255,.14);overflow:hidden}.achievement-progress-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a99aff,#ffd49a);box-shadow:0 0 12px rgba(201,176,255,.45);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.achievement-progress-value{display:block;margin-top:6px;color:rgba(255,255,255,.64);font-size:9px;font-variant-numeric:tabular-nums}
+.achievement-status{grid-column:1/-1;justify-self:start;margin-top:2px;padding:5px 9px;border:1px solid rgba(255,255,255,.14);border-radius:30px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.62);font-size:9px;font-weight:700}
+.achievement-card.is-unlocked{border-color:rgba(255,218,157,.55);background:linear-gradient(145deg,rgba(255,218,157,.20),rgba(255,255,255,.075));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 28px rgba(255,203,132,.10)}
+.achievement-card.is-unlocked .achievement-icon{color:#fff0c8;border-color:rgba(255,226,174,.55);background:linear-gradient(145deg,rgba(255,214,143,.34),rgba(255,255,255,.10))}
+.achievement-card.is-unlocked .achievement-status{color:#ffe3b2;border-color:rgba(255,218,157,.35);background:rgba(255,213,147,.12)}
+.achievements-note{position:relative;margin:16px 0 0;text-align:center;color:rgba(255,255,255,.52);font-size:9px}.achievements-note span{color:#d7c6ff;margin-right:5px}
+@media(hover:hover){.achievement-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.32)}}
+@media(max-width:700px){.achievement-grid{grid-template-columns:1fr}.achievement-card{grid-template-columns:44px minmax(0,1fr) auto;align-items:center;padding:13px}.achievement-status{grid-column:auto;grid-row:1;grid-column:3;justify-self:end;align-self:start;font-size:8px}.achievement-copy p{margin-bottom:9px}.achievement-icon{width:40px;height:40px}.squish-achievements{border-radius:24px;padding:17px 14px}.achievements-heading{align-items:flex-start}.total-taps{min-width:88px;padding:10px}.total-taps strong{font-size:19px}}
+@media(max-width:390px){.achievement-card{grid-template-columns:38px minmax(0,1fr)}.achievement-status{grid-column:2;grid-row:auto;justify-self:start}.achievement-icon{width:38px;height:38px;border-radius:13px}}
