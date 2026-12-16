@@ -11,18 +11,41 @@ const recentList=$("#recentList");
 let lastQuestion="";
 const endpoint="https://broad-bonus-ca3fgdzrx-ai.artemfilimonov0683.workers.dev/";
 
-// Одно общее поле MathLive: обычный текст и формулы в одном месте.
+// На телефоне и компьютере доступны два понятных режима ввода.
 const taskField=$("#taskText");
-const mathField=taskField;
+const plainField=$("#taskPlain");
+let inputMode="text";
+function setInputMode(mode){
+ inputMode=mode==="math"?"math":"text";
+ document.querySelectorAll("[data-input-mode]").forEach(btn=>{
+  const active=btn.dataset.inputMode===inputMode;
+  btn.classList.toggle("active",active);
+  btn.setAttribute("aria-pressed",String(active));
+ });
+ plainField.classList.toggle("hidden",inputMode!=="text");
+ taskField.classList.toggle("hidden",inputMode!=="math");
+ $(".prompt-label").textContent=inputMode==="text"?"Текст задания":"Математическая запись";
+ $(".prompt-label").htmlFor=inputMode==="text"?"taskPlain":"taskText";
+ if(inputMode==="math")taskField.focus();else plainField.focus();
+}
+document.querySelectorAll("[data-input-mode]").forEach(btn=>btn.addEventListener("click",()=>setInputMode(btn.dataset.inputMode)));
 document.querySelectorAll("[data-math-latex]").forEach(symbolButton=>{
  symbolButton.addEventListener("click",()=>{
-  mathField.focus();
-  mathField.insert(symbolButton.dataset.mathLatex||"",{selectionMode:"placeholder",focus:true});
+  if(inputMode!=="math")setInputMode("math");
+  taskField.focus();
+  taskField.insert(symbolButton.dataset.mathLatex||"",{selectionMode:"placeholder",focus:true});
  });
 });
 function getQuestion(){
+ if(inputMode==="text"){
+  const text=plainField.value.trim();
+  return text ? "Условие задания:\\n"+text : "";
+ }
  const latex=taskField.getValue("latex").trim();
  return latex ? "Условие задания: \\("+latex+"\\)" : "";
+}
+function getQuestionText(){
+ return inputMode==="text"?plainField.value.trim():taskField.getValue("latex").trim();
 }
 function textAsLatex(value){
  return "\\text{"+String(value).replace(/[\\{}%$&#_]/g,"\\$&").replace(/\s*
@@ -63,11 +86,11 @@ let selectedPhoto=null;
 
 function showPhoto(file){
  if(!file)return;
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-  alert("Поддерживаются только JPG, PNG и WEBP.");return;
+ if(file.type && !file.type.startsWith("image/")){
+  alert("Выбери файл изображения.");return;
  }
- if(file.size>10*1024*1024){
-  alert("Фотография должна быть меньше 10 МБ.");return;
+ if(file.size>20*1024*1024){
+  alert("Фотография должна быть меньше 20 МБ.");return;
  }
  selectedPhoto=file;
  $("#photoImage").src=URL.createObjectURL(file);
@@ -90,20 +113,39 @@ uploadZone.addEventListener("drop",event=>{
  const file=event.dataTransfer?.files?.[0];if(file)showPhoto(file);
 });
 async function optimizePhoto(file){
- // Большие снимки уменьшаются перед отправкой, чтобы сократить загрузку.
- if(file.size<900*1024)return file;
+ // Унифицируем снимки с телефонов (включая HEIC, если браузер умеет его декодировать)
+ // и уменьшаем размер JSON-запроса перед отправкой в AI.
+ let source=null, bitmap=null, objectUrl=null;
  try{
-  const bitmap=await createImageBitmap(file);
-  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+  if(typeof createImageBitmap==="function"){
+   try{bitmap=await createImageBitmap(file);source=bitmap;}catch{}
+  }
+  if(!source){
+   objectUrl=URL.createObjectURL(file);
+   const img=new Image();
+   img.src=objectUrl;
+   await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("Телефонный формат фото не удалось открыть. Попробуй сохранить снимок как JPG."));});
+   source=img;
+  }
+  const width=source.width||source.naturalWidth;
+  const height=source.height||source.naturalHeight;
+  if(!width||!height)throw new Error("Не удалось определить размер фотографии.");
+  const scale=Math.min(1,1600/Math.max(width,height));
   const canvas=document.createElement("canvas");
-  canvas.width=Math.round(bitmap.width*scale);
-  canvas.height=Math.round(bitmap.height*scale);
+  canvas.width=Math.max(1,Math.round(width*scale));
+  canvas.height=Math.max(1,Math.round(height*scale));
   const ctx=canvas.getContext("2d",{alpha:false});
-  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-  bitmap.close();
+  if(!ctx)throw new Error("Браузер не смог обработать фотографию.");
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(source,0,0,canvas.width,canvas.height);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.82));
-  return blob&&blob.size<file.size?new File([blob],"gdzrx-photo.jpg",{type:"image/jpeg"}):file;
- }catch{return file}
+  if(!blob)throw new Error("Не удалось подготовить фотографию к отправке.");
+  if(blob.size>7*1024*1024)throw new Error("Фото слишком большое даже после сжатия. Попробуй выбрать снимок меньшего размера.");
+  return new File([blob],"gdzrx-photo.jpg",{type:"image/jpeg"});
+ }finally{
+  if(bitmap?.close)bitmap.close();
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+ }
 }
 function toBase64(file){
  return new Promise((resolve,reject)=>{
@@ -124,7 +166,7 @@ function renderRecent(){
  recentList.innerHTML="";
  items.forEach(item=>{
   const b=document.createElement("button");b.type="button";b.className="recent-item";b.textContent=item;
-  b.addEventListener("click",()=>{taskField.setValue(item);taskField.focus();});
+  b.addEventListener("click",()=>{setInputMode("text");plainField.value=item;});
   recentList.appendChild(b);
  });
 }
@@ -135,15 +177,15 @@ function saveRecent(question){
  renderRecent();
 }
 document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{
- const field=$("#taskText");field.insert(textAsLatex(b.dataset.prompt),{mode:"latex",selectionMode:"after",focus:true});
+ setInputMode("math");taskField.insert(textAsLatex(b.dataset.prompt),{mode:"latex",selectionMode:"after",focus:true});
 }));
 $("#copyAnswer").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(reply.innerText);$("#copyAnswer").textContent="Скопировано ✓";setTimeout(()=>$("#copyAnswer").textContent="Копировать ответ",1600)}
  catch{$("#copyAnswer").textContent="Не удалось скопировать"}
 });
 $("#explainAgain").addEventListener("click",()=>{
- $("#taskText").setValue(textAsLatex("Объясни предыдущий ответ ещё проще, подробно по каждому шагу. Предыдущее задание: "+lastQuestion+" Предыдущий ответ: "+reply.innerText));
- $("#taskText").focus();
+ setInputMode("text");plainField.value="Объясни предыдущий ответ ещё проще, подробно по каждому шагу. Предыдущее задание: "+lastQuestion+" Предыдущий ответ: "+reply.innerText;
+ plainField.focus();
 });
 $("#clearRecent").addEventListener("click",()=>{try{localStorage.removeItem("gdzrx_recent")}catch{}renderRecent()});
 renderRecent();
@@ -155,7 +197,7 @@ button.addEventListener("click",async()=>{
   $("#taskText").focus();return;
  }
  lastQuestion=question;
- saveRecent(taskField.getValue("latex").trim() || question || "Задание по фотографии");
+ saveRecent(getQuestionText() || question || "Задание по фотографии");
  replyActions.classList.add("hidden");
  button.disabled=true;
  button.textContent="Решаю…";
@@ -173,7 +215,7 @@ button.addEventListener("click",async()=>{
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok){
-   const details=data.details||data.error||"Сервис временно недоступен.";
+   const details=data.details||data.error||data.message||"Сервис временно недоступен.";
    if(/high demand|overloaded|resource exhausted|429/i.test(details)){
     throw new Error("Сейчас у ИИ высокая нагрузка. Подожди минуту и попробуй ещё раз. Текст и фото задания останутся на месте.");
    }
