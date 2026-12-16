@@ -15,7 +15,7 @@ const endpoint="https://broad-bonus-ca3fgdzrx-ai.artemfilimonov0683.workers.dev/
 const taskField=$("#taskText");
 const plainField=$("#taskPlain");
 let inputMode="text";
-function setInputMode(mode){
+function setInputMode(mode,shouldFocus=true){
  inputMode=mode==="math"?"math":"text";
  document.querySelectorAll("[data-input-mode]").forEach(btn=>{
   const active=btn.dataset.inputMode===inputMode;
@@ -24,11 +24,13 @@ function setInputMode(mode){
  });
  plainField.classList.toggle("hidden",inputMode!=="text");
  taskField.classList.toggle("hidden",inputMode!=="math");
+ $(".math-toolbar").classList.toggle("hidden",inputMode!=="math");
  $(".prompt-label").textContent=inputMode==="text"?"Текст задания":"Математическая запись";
  $(".prompt-label").htmlFor=inputMode==="text"?"taskPlain":"taskText";
- if(inputMode==="math")taskField.focus();else plainField.focus();
+ if(shouldFocus){if(inputMode==="math")taskField.focus();else plainField.focus();}
 }
 document.querySelectorAll("[data-input-mode]").forEach(btn=>btn.addEventListener("click",()=>setInputMode(btn.dataset.inputMode)));
+setInputMode("text",false);
 document.querySelectorAll("[data-math-latex]").forEach(symbolButton=>{
  symbolButton.addEventListener("click",()=>{
   if(inputMode!=="math")setInputMode("math");
