@@ -50,19 +50,15 @@ function getQuestionText(){
  return inputMode==="text"?plainField.value.trim():taskField.getValue("latex").trim();
 }
 function textAsLatex(value){
- return "\\text{"+String(value).replace(/[\\{}%$&#_]/g,"\\$&").replace(/\s*
-\s*/g," ")+"}";
+ return "\\text{"+String(value).replace(/[\\{}%$&#_]/g,"\\$&").replace(/\s*\n\s*/g," ")+"}";
 }
 function escapeHtml(value){
  return String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 }
 function renderAnswer(value){
- let source=String(value||"").replace(/\r
-?/g,"
-");
+ let source=String(value||"").replace(/\r\n?/g,"\n");
  source=source.replace(/\x60{3}(?:latex|tex|math)\s*([\s\S]*?)\x60{3}/gi,(_,formula)=>"\\["+formula.trim()+"\\]");
- source=source.split("
-").map(line=>{
+ source=source.split("\n").map(line=>{
   if(/\\\(|\\\[|\$/.test(line))return line;
   const match=line.match(/\\(?:frac|dfrac|tfrac|sqrt|sum|int|lim|cdot|times|div|pi|leq|geq)\b|\^[{0-9a-z]/);
   if(!match)return line;
@@ -70,20 +66,19 @@ function renderAnswer(value){
   const prefix=line.slice(0,index);
   const formula=line.slice(index).trim();
   return prefix+(index===0?"\\["+formula+"\\]":"\\("+formula+"\\)");
- }).join("
-");
+ }).join("\n");
  let safe=escapeHtml(source);
  safe=safe.replace(/^###\s+(.+)$/gm,"<h4>$1</h4>").replace(/^##\s+(.+)$/gm,"<h3>$1</h3>").replace(/^#\s+(.+)$/gm,"<h2>$1</h2>");
  safe=safe.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>");
  safe=safe.replace(/^[-*]\s+(.+)$/gm,"<span class=\"answer-list-item\">• $1</span>");
- reply.innerHTML=safe.replace(/
-/g,"<br>");
+ reply.innerHTML=safe.replace(/\n/g,"<br>");
  reply.classList.remove("error");
  if(window.MathJax?.typesetPromise){
   window.MathJax.typesetClear?.([reply]);
   window.MathJax.typesetPromise([reply]).catch(err=>console.warn("MathJax:",err));
  }
 }
+
 let selectedPhoto=null;
 
 function showPhoto(file){
