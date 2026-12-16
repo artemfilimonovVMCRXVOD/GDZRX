@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
   <link rel="apple-touch-icon" href="favicon.svg?v=1">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=26">
 </head>
 <body class="assistant-page">
   <header class="topbar">
@@ -40,7 +40,7 @@
           <span class="upload-sub">или выбери изображение на устройстве</span>
           <span class="upload-button">＋ Загрузить фото</span>
           <small>JPG, PNG или WEBP · до 10 МБ</small>
-          <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <input id="photoInput" type="file" accept="image/*" hidden>
         </label>
 
         <div class="photo-preview hidden" id="photoPreview">
@@ -49,8 +49,13 @@
         </div>
 
         <div class="or-divider"><span>ИЛИ НАПИШИ ЗАДАНИЕ</span></div>
-        <label class="prompt-label" for="taskText">Текст задания</label>
-        <math-field id="taskText" class="task-mathfield" virtual-keyboard-mode="onfocus" smart-mode smart-fence placeholder="\text{Напиши задание здесь. Можно вставлять дроби, степени и формулы…}"></math-field>
+        <div class="input-mode-switch" role="group" aria-label="Способ ввода задания">
+          <button type="button" class="input-mode-button active" data-input-mode="text" aria-pressed="true">✎ Написать текст</button>
+          <button type="button" class="input-mode-button" data-input-mode="math" aria-pressed="false">∑ Формулы и математика</button>
+        </div>
+        <label class="prompt-label" for="taskPlain">Текст задания</label>
+        <textarea id="taskPlain" class="task-plain-input" rows="5" placeholder="Напиши задание обычным текстом… Например: Реши уравнение 2x + 5 = 17"></textarea>
+        <math-field id="taskText" class="task-mathfield hidden" virtual-keyboard-mode="onfocus" smart-mode smart-fence placeholder="Введи формулу или математическое выражение…"></math-field>
         <div class="math-toolbar" role="group" aria-label="Математические символы">
           <span class="math-toolbar-label">МАТЕМАТИЧЕСКИЕ ЗНАКИ</span>
           <div class="math-toolbar-buttons">
@@ -125,7 +130,7 @@
   <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"],["$$","$$"]]},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <script defer src="secret-photo-data.js?v=1"></script>
-  <script defer src="app.js?v=12"></script>
+  <script defer src="app.js?v=13"></script>
   <script defer src="squishy.js?v=3"></script>
   <script defer src="visitor.js?v=1"></script>
 </body>
