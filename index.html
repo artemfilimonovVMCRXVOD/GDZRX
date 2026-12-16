@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
   <link rel="apple-touch-icon" href="favicon.svg?v=1">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body class="assistant-page">
   <header class="topbar">
@@ -121,7 +121,15 @@
       <span class="book-shadow" aria-hidden="true"></span>
       <span class="book-sparkle sparkle-a">✳</span><span class="book-sparkle sparkle-b">✦</span>
     </div>
-    <div class="squish-reward-progress" id="squishRewardProgress" aria-label="Нажатий: 0 из 25"><strong><span id="squishRewardCount">0</span> / 25</strong><small>Доступно один раз за визит</small><div class="squish-reward-track"><span id="squishRewardBar"></span></div></div>
+    <section class="squish-achievements" aria-labelledby="squishAchievementsTitle">
+      <div class="achievements-heading"><div><span class="achievements-eyebrow">ТВОЙ ПРОГРЕСС</span><h3 id="squishAchievementsTitle">Достижения</h3><p>Каждое нажатие приближает тебя к новой награде.</p></div><div class="total-taps"><strong id="squishTotalTaps">0</strong><span>всего тапов</span></div></div>
+      <div class="achievement-grid">
+        <article class="achievement-card" data-achievement data-title="Первые 1 000"><div class="achievement-icon">✦</div><div class="achievement-copy"><span class="achievement-tier">УРОВЕНЬ 01</span><h4>Первые 1 000</h4><p>Набери тысячу нажатий.</p><div class="achievement-progress"><span class="achievement-progress-fill"></span></div><small class="achievement-progress-value">0 / 1 000</small></div><span class="achievement-status">Ещё впереди</span></article>
+        <article class="achievement-card" data-achievement data-title="100 000 тапов"><div class="achievement-icon">✧</div><div class="achievement-copy"><span class="achievement-tier">УРОВЕНЬ 02</span><h4>100 000 тапов</h4><p>Настоящая настойчивость.</p><div class="achievement-progress"><span class="achievement-progress-fill"></span></div><small class="achievement-progress-value">0 / 100 000</small></div><span class="achievement-status">Ещё впереди</span></article>
+        <article class="achievement-card" data-achievement data-title="1 000 000 тапов"><div class="achievement-icon">♛</div><div class="achievement-copy"><span class="achievement-tier">УРОВЕНЬ 03</span><h4>1 000 000 тапов</h4><p>Легендарный результат.</p><div class="achievement-progress"><span class="achievement-progress-fill"></span></div><small class="achievement-progress-value">0 / 1 000 000</small></div><span class="achievement-status">Ещё впереди</span></article>
+      </div>
+      <p class="achievements-note"><span>◈</span> Прогресс автоматически сохраняется на этом устройстве.</p>
+    </section>
     <a class="book-source" href="https://media.prosv.ru/content/item/16443/" target="_blank" rel="noopener">Учебник 2026 · Просвещение ↗</a>
   </section>
 
@@ -129,9 +137,8 @@
   <script defer src="https://unpkg.com/mathlive"></script>
   <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"],["$","$"]],displayMath:[["\\[","\\]"],["$$","$$"]]},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-  <script defer src="secret-photo-data.js?v=1"></script>
-  <script defer src="app.js?v=14"></script>
-  <script defer src="squishy.js?v=3"></script>
+  <script defer src="app.js?v=15"></script>
+  <script defer src="squishy.js?v=4"></script>
   <script defer src="visitor.js?v=1"></script>
 </body>
 </html>
