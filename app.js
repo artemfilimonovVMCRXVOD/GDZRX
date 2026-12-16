@@ -229,48 +229,50 @@ button.addEventListener("click",async()=>{
  }
 });
 
-// Награда за 25 нажатий на сквиш — один раз за загрузку сайта.
-const squishRewardProgress = document.querySelector("#squishRewardProgress");
-const squishRewardCount = document.querySelector("#squishRewardCount");
-let squishRewardClicks = 0;
-let squishRewardShown = false;
-function showSquishReward(){
- if(squishRewardShown)return;
- squishRewardShown=true;
- const overlay=document.createElement("div");
- overlay.className="squish-reward-overlay";
- overlay.innerHTML='<section class="squish-reward-card" role="dialog" aria-modal="true" aria-label="Сюрприз"><button class="squish-reward-close" type="button" aria-label="Закрыть">×</button><div class="squish-reward-caption">✦ ТВОЙ СЮРПРИЗ ✦</div><img class="squish-reward-image" alt="Праздничная фотография" src="'+(window.GDZRX_SECRET_PHOTO||"")+'"><div class="squish-reward-footer">Ты открыл секретный сюрприз!</div></section>';
- document.body.appendChild(overlay);
- const close=()=>overlay.remove();
- overlay.querySelector(".squish-reward-close").addEventListener("click",close);
- overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
- const esc=e=>{if(e.key==="Escape"){close();document.removeEventListener("keydown",esc);}};
- document.addEventListener("keydown",esc);
- overlay.querySelector(".squish-reward-close").focus();
-}
-function countSquishPress(){
- if(squishRewardShown||squishRewardClicks>=25)return;
- squishRewardClicks++;
- if(squishRewardCount)squishRewardCount.textContent=String(squishRewardClicks);
- const bar=document.querySelector(".squish-reward-track span");
- if(bar)bar.style.width=(squishRewardClicks/25*100)+"%";
- if(squishRewardProgress)squishRewardProgress.setAttribute("aria-label","Нажатий: "+squishRewardClicks+" из 25");
- if(squishRewardClicks===25)showSquishReward();
-}
-const rewardStyle=document.createElement("style");
-rewardStyle.textContent=`
-.squish-reward-progress{width:min(100%,360px);margin:18px auto 0;padding:13px 17px;border:1px solid rgba(255,255,255,.55);border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.07));backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 12px 36px rgba(13,17,45,.16);text-align:center;color:inherit}
-.squish-reward-progress strong{display:block;font-size:13px;letter-spacing:.01em}.squish-reward-progress small{display:block;margin-top:4px;opacity:.72;font-size:11px}
-.squish-reward-track{height:5px;margin-top:10px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}.squish-reward-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb66d,#ffdf9a);transition:width .2s ease}
-.squish-reward-overlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:rgba(8,10,22,.58);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);animation:squishFadeIn .24s ease}
-.squish-reward-card{position:relative;width:min(92vw,460px);max-height:88vh;overflow:auto;padding:14px;border:1px solid rgba(255,255,255,.55);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.12));box-shadow:0 30px 90px rgba(0,0,0,.4);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);animation:squishPopIn .32s cubic-bezier(.2,.8,.2,1)}
-.squish-reward-close{position:absolute;top:23px;right:23px;z-index:2;width:38px;height:38px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(20,22,32,.48);color:white;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #0003}
-.squish-reward-caption{text-align:center;padding:9px 45px 13px;color:white;font-size:11px;font-weight:800;letter-spacing:.18em;text-shadow:0 1px 5px #0005}
-.squish-reward-image{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:19px;background:rgba(0,0,0,.18)}
-.squish-reward-footer{text-align:center;padding:14px 5px 5px;color:white;font-size:14px;font-weight:700;text-shadow:0 1px 5px #0005}
-@keyframes squishFadeIn{from{opacity:0}to{opacity:1}}@keyframes squishPopIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.squish-reward-overlay,.squish-reward-card{animation:none}}
-`;
-document.head.appendChild(rewardStyle);
-
+ 
+// Счётчик тапов и достижения сквиша. Число сохраняется в этом браузере.
+(() => {
+ const STORAGE_KEY = "gdzrx_squish_taps_v1";
+ const thresholds = [1000, 100000, 1000000];
+ const cards = [...document.querySelectorAll("[data-achievement]")];
+ const totalNode = document.querySelector("#squishTotalTaps");
+ let taps = 0;
+ try {
+  const saved = Number.parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+  taps = Number.isFinite(saved) && saved > 0 ? saved : 0;
+ } catch (error) {
+  console.warn("GdzRX: не удалось прочитать сохранённые тапы", error);
+ }
+ function formatNumber(value) {
+  return new Intl.NumberFormat("ru-RU").format(value);
+ }
+ function render() {
+  if (totalNode) totalNode.textContent = formatNumber(taps);
+  cards.forEach((card, index) => {
+   const goal = thresholds[index];
+   const unlocked = taps >= goal;
+   const previous = index === 0 ? 0 : thresholds[index - 1];
+   const progress = Math.min(100, Math.max(0, (taps - previous) / (goal - previous) * 100));
+   const status = card.querySelector(".achievement-status");
+   const bar = card.querySelector(".achievement-progress-fill");
+   const value = card.querySelector(".achievement-progress-value");
+   card.classList.toggle("is-unlocked", unlocked);
+   card.setAttribute("aria-label", card.dataset.title + (unlocked ? ", получено" : ", ещё не получено"));
+   if (status) status.textContent = unlocked ? "Получено ✓" : "Ещё впереди";
+   if (bar) bar.style.width = progress + "%";
+   if (value) value.textContent = unlocked ? "100%" : formatNumber(taps) + " / " + formatNumber(goal);
+  });
+ }
+ function save() {
+  try { localStorage.setItem(STORAGE_KEY, String(taps)); }
+  catch (error) { console.warn("GdzRX: не удалось сохранить тапы", error); }
+ }
+ document.addEventListener("gdzrx:squish-tap", () => {
+  taps += 1;
+  save();
+  render();
+ });
+ render();
+})();
+ 
 })();
