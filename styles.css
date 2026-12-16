@@ -589,3 +589,18 @@ footer{backdrop-filter:blur(20px)}
 .admin-link:hover{color:#ffd18a;opacity:1}
 @media(max-width:900px){.topbar{flex-wrap:wrap;gap:12px}.visitor-nick{order:3;width:100%;justify-content:center}.visitor-nick small{position:static;margin-left:4px}.topnav{order:2}.top-cta{order:4}}
 @media(max-width:600px){.visitor-nick input{width:min(34vw,130px)}.visitor-nick small{font-size:7px;white-space:normal;max-width:90px}}
+
+/* Переключатель обычного текста и математического редактора */
+.input-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 13px}
+.input-mode-button{min-height:43px;padding:10px 12px;border:1px solid rgba(226,216,255,.22);border-radius:12px;background:rgba(13,17,45,.48);color:#e8e4fa;font:700 12px "DM Sans",sans-serif;cursor:pointer}
+.input-mode-button.active{border-color:rgba(255,201,119,.7);background:linear-gradient(120deg,rgba(255,201,119,.22),rgba(193,174,255,.19));color:#ffe0ad;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.task-plain-input{display:block;width:100%;min-height:145px;box-sizing:border-box;padding:14px 15px;border:1px solid rgba(226,216,255,.25);border-radius:13px;background:rgba(13,17,45,.78);color:#fff;font:15px/1.65 "DM Sans",sans-serif;resize:vertical;outline:none}
+.task-plain-input::placeholder{color:#aaa9cb}
+.task-plain-input:focus{border-color:#c3b5ff;box-shadow:0 0 0 4px rgba(174,151,255,.15)}
+#taskText.task-mathfield.hidden,.task-plain-input.hidden{display:none!important}
+#taskText.task-mathfield:not(.hidden){display:block}
+@media(max-width:600px){
+ .input-mode-switch{grid-template-columns:1fr 1fr;gap:6px}
+ .input-mode-button{font-size:11px;padding:9px 6px;min-height:46px}
+ .task-plain-input{min-height:135px;font-size:16px;line-height:1.55}
+}
